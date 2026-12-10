@@ -97,10 +97,56 @@ dialog{background:var(--bg);color:var(--ink);border:1px solid var(--rule);border
  .layer-bar{display:block;padding:7px 8px}.layer-title{display:block;font:10px/1.2 var(--mono);letter-spacing:.045em;text-transform:uppercase;margin-bottom:5px}.layer-options{display:grid;grid-template-columns:.87fr .9fr 1.21fr;gap:3px}.layer-options .chip{font-size:13px;min-height:44px;padding:5px 3px}
  .map-preview{display:block;padding:13px 15px}.map-preview h2{margin:5px 0;font-size:22px}.map-preview p{margin:5px 0 9px}.map-preview .primary{min-height:44px}
 }
+
+/* Mode navigation and the small-screen map */
+.tabs{display:grid;grid-template-columns:1.15fr 1fr;gap:0;padding:0;border:1.5px solid var(--wine);background:#f4e3de}
+.tabs button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:8px 20px;border:0;color:var(--wine-dark);font-size:17px;font-weight:550;line-height:1.15}
+.tabs button+button{border-inline-start:1px solid var(--wine)}
+.tabs svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
+.tabs button[aria-pressed=true]{background:var(--wine);color:#fff7f1;box-shadow:inset 0 -3px var(--coral)}
+.tabs button:not([aria-pressed=true]):hover{background:#e8c9c3}
+.tabs button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.mobile-axes,.mobile-intro,.view-tools{display:none}
+.dark-tabs{gap:0;border:1px solid #9a7b83}
+.dark-tabs button{min-height:40px;padding-inline:14px;color:#f5e5dd}
+.dark-tabs button[aria-pressed=true]{color:#362329;background:#f1b6a8;font-weight:550}
+@media(max-width:700px){
+ html{scroll-padding-top:calc(65px + env(safe-area-inset-top,0px));scroll-padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+ .page{padding-bottom:calc(65px + env(safe-area-inset-bottom,0px))}
+ .mast{display:contents}
+ .brand{display:flex;width:fit-content;gap:10px;height:37px}.brand b{font-size:24px}
+ .brand span{display:inline-block;font-size:10px;padding-left:9px;line-height:1.12}
+ .tabs{position:sticky;z-index:6;top:env(safe-area-inset-top,0px);width:100%;isolation:isolate;box-shadow:0 3px 0 var(--bg)}
+ .tabs button{min-height:46px;padding:7px 8px;gap:7px;font-size:16px}.tabs svg{width:18px;height:18px}
+ #map-page>.hero{margin:13px 0 11px;gap:4px}#map-page>.hero h1{font-size:clamp(29px,7.7vw,46px);line-height:1.06}
+ #map-page .desktop-intro{display:none}.mobile-intro{display:block}#map-page>.hero p{margin:0;font-size:15px;line-height:1.22}
+ .map-scene{min-width:0}.maphead{order:0;padding:3px 8px;min-height:45px}
+ .map-key{display:none}.dark-tabs{border:0}.dark-tabs button{font-size:15px;min-height:44px;padding-inline:14px}
+ .view-tools{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding-inline:7px;color:#f1d6cc;font-size:14px}.view-tools[aria-expanded=true] span{transform:rotate(180deg)}
+ .drawing{order:2;min-height:0;height:clamp(178px,50vw,240px);flex:none}.mobile-axes{order:3;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #634a54}
+ .mobile-axes label{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:0;color:#e5c9c4;font-size:12px;line-height:1.2;background:#372b30}
+ .mobile-axes label>span{position:absolute;left:10px;top:3px;pointer-events:none}
+ .mobile-axes label+label{border-left:1px solid #71525b}
+ .mobile-axes select{appearance:none;-webkit-appearance:none;display:block;width:100%;height:46px;min-width:0;padding:14px 23px 0 10px;margin:0;background:transparent;border:0;border-radius:0;color:#fff4ea;line-height:1.15;font-size:16px;font-weight:500;cursor:pointer}
+ .mobile-axes select option{background:#fffaf6;color:#352329}
+ .mobile-axes label:after{content:"";position:absolute;right:11px;bottom:15px;width:6px;height:6px;border-bottom:1.5px solid #f3c8b7;border-right:1.5px solid #f3c8b7;transform:rotate(45deg);pointer-events:none}
+ .mobile-axes label:focus-within{outline:2px solid #ffc8b5;outline-offset:-3px}
+ .mobile-axes select:focus-visible{outline:0}
+ .layer-bar{order:4;display:block;padding:5px 8px 6px}
+ .layer-title{font:400 12px/1.2 var(--sans);text-transform:none;letter-spacing:0;margin-bottom:3px}
+ .layer-options .chip{min-height:44px}
+ .mapfoot{order:1;display:none}
+ .mapfoot[data-expanded=true]{display:flex;justify-content:flex-end;align-items:center;min-height:44px;padding:2px 8px;border-block-start:1px solid #59454d}
+ .mapfoot #gesture-hint{margin-right:auto}.mapfoot .cam button{min-width:44px;min-height:44px}
+ .map-panel .axis-row[data-axis="0"],.map-panel .axis-row[data-axis="1"]{display:none}
+ .map-preview{padding:10px 12px 12px}.map-preview h2{margin:4px 0 3px;font-size:clamp(20px,5.1vw,25px)}
+ .map-preview p{font-size:15px;line-height:1.23;margin:0 0 9px}.map-preview .primary{scroll-margin-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px){.tabs button{font-size:14.5px;gap:5px}.tabs svg{width:16px;height:16px}.mobile-axes label>span{left:7px}.mobile-axes select{padding-inline:7px 20px}}
 </style></head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
-<div class="page"><header class="mast"><a class="brand" href="https://coachment.ru/" aria-label="К.О.Д. — на главную coachment.ru"><b>К.О.Д.</b><span>Ключи организационной<br>динамики</span></a><nav class="tabs" aria-label="Режим работы"><button id="nav-route" type="button" aria-pressed="true">Подбор формата</button><button id="nav-map" type="button" aria-pressed="false"><span aria-hidden="true">◇</span> 3D-карта</button></nav></header>
+<div class="page"><header class="mast"><a class="brand" href="https://coachment.ru/" aria-label="К.О.Д. — на главную coachment.ru"><b>К.О.Д.</b><span>Ключи организационной<br>динамики</span></a><nav class="tabs" aria-label="Режим работы"><button id="nav-route" type="button" aria-controls="route" aria-pressed="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 5h12M8 12h9M8 19h6"/><path d="M3 5h.3M3 12h.3M3 19h.3" stroke-width="3"/></svg>Подбор формата</button><button id="nav-map" type="button" aria-controls="map-page" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg>3D-карта</button></nav></header>
 <main id="main" tabindex="-1">
 <section id="route" aria-label="Подбор формата">
 <nav class="steps" aria-label="Шаги подбора"><button data-step="0">Запрос</button><i></i><button data-step="1">Фокус</button><i></i><button data-step="2">Формат</button></nav>
@@ -123,11 +169,12 @@ dialog{background:var(--bg);color:var(--ink);border:1px solid var(--rule);border
 <aside class="meeting"><span class="eyebrow">Первая встреча</span><h2>С чего начнём разговор</h2><p id="meeting-lead"></p><button class="primary" id="prepare">Подготовить мой запрос <span aria-hidden="true">↗</span></button></aside></div>
 
 </section></section>
-<section id="map-page" hidden aria-labelledby="map-title"><div class="hero"><h1 id="map-title" tabindex="-1">Карта <em>сотрудничества</em></h1><p>Выберите, как хотите сотрудничать. На каждом слое карты — девять сочетаний запроса и фокуса работы.</p></div>
-<div class="map-grid"><div class="map-scene"><div class="maphead"><div class="map-key"><span class="map-key-label">Выбранная точка</span><span class="coord" id="coordinate"></span></div><div class="dark-tabs" role="group" aria-label="Отображение карты"><button id="volume" aria-pressed="true">Объём</button><button id="slice" aria-pressed="false">Срез</button></div></div>
+<section id="map-page" hidden aria-labelledby="map-title"><div class="hero"><h1 id="map-title" tabindex="-1">Карта <em>сотрудничества</em></h1><p class="desktop-intro">Выберите, как хотите сотрудничать. На каждом слое карты — девять сочетаний запроса и фокуса работы.</p><p class="mobile-intro" id="map-mobile-intro">Поверните карту пальцем или коснитесь точки, чтобы увидеть свой сценарий.</p></div>
+<div class="map-grid"><div class="map-scene"><div class="maphead"><div class="map-key"><span class="map-key-label">Выбранная точка</span><span class="coord" id="coordinate"></span></div><div class="dark-tabs" role="group" aria-label="Отображение карты"><button id="volume" aria-pressed="true">Объём</button><button id="slice" aria-pressed="false">Срез</button></div><button id="camera-menu" class="view-tools" type="button" aria-controls="camera" aria-expanded="false">Ракурс <span aria-hidden="true">⌄</span></button></div>
 <div class="drawing" id="drawing"><canvas id="canvas" aria-hidden="true"></canvas></div>
-<div class="layer-bar"><span class="layer-title">Z · Сотрудничество</span><div id="map-layers" class="layer-options" role="group" aria-label="Слой сотрудничества"></div></div>
-<div class="mapfoot"><p id="gesture-hint"></p><div class="cam" id="camera"><button id="left" aria-label="Повернуть влево" title="Повернуть влево">←</button><button id="right" aria-label="Повернуть вправо" title="Повернуть вправо">→</button><button id="tilt" aria-label="Изменить наклон" title="Изменить наклон">↕</button><button id="reset" aria-label="Исходный ракурс" title="Исходный ракурс">⟲</button></div><div class="cam" id="slice-nav" hidden><button id="layer-back" aria-label="Предыдущий слой">←</button><span id="layer-no"></span><button id="layer-next" aria-label="Следующий слой">→</button></div></div></div>
+<div class="mobile-axes"><label><span>Фокус</span><select id="mobile-focus"></select></label><label><span>Запрос</span><select id="mobile-request"></select></label></div>
+<div class="layer-bar"><span class="layer-title"><span class="axis-prefix">Z · </span>Сотрудничество</span><div id="map-layers" class="layer-options" role="group" aria-label="Слой сотрудничества"></div></div>
+<div class="mapfoot" id="map-tools"><p id="gesture-hint"></p><div class="cam" id="camera"><button id="left" aria-label="Повернуть влево" title="Повернуть влево">←</button><button id="right" aria-label="Повернуть вправо" title="Повернуть вправо">→</button><button id="tilt" aria-label="Изменить наклон" title="Изменить наклон">↕</button><button id="reset" aria-label="Исходный ракурс" title="Исходный ракурс">⟲</button></div><div class="cam" id="slice-nav" hidden><button id="layer-back" aria-label="Предыдущий слой">←</button><span id="layer-no"></span><button id="layer-next" aria-label="Следующий слой">→</button></div></div></div>
 <div class="map-panel"><div class="map-preview"><span class="eyebrow">Сценарий в этой точке</span><h2 id="map-preview"></h2><p id="map-question"></p><button id="map-open" class="primary">Разобрать этот вариант <span aria-hidden="true">→</span></button></div><div id="map-picks"></div></div></div></section>
 </main></div>
 <dialog id="brief" aria-labelledby="brief-title"><div class="dialog-body"><div class="dialog-top"><span class="eyebrow">Для знакомства</span><button id="close-brief" aria-label="Закрыть" class="close">×</button></div><h2 id="brief-title">Мой запрос на встречу</h2><p class="brief-context" id="brief-context"></p><p id="brief-line"></p><label for="episode">Какой случай хотите разобрать?</label><textarea id="episode" rows="3" placeholder="Например, что решили на встрече и что произошло после неё…"></textarea><p class="private-note">Текст хранится в этой вкладке. Скопируйте или скачайте его перед закрытием.</p><div class="brief-actions"><button class="primary" id="copy-brief">Скопировать запрос</button><button class="text-btn" id="download-brief">Скачать .txt ↓</button></div><div class="contact"><span id="copy-status" role="status"></span><a id="contact-link" href="https://t.me/romanasanov" target="_blank" rel="noopener noreferrer">Открыть Telegram Романа ↗</a></div></div></dialog>
@@ -288,20 +335,22 @@ function drawSpace(c,w,h,s){
  c.lineCap='butt';c.lineJoin='miter';
  if(s.mode==='slice')return drawSlice(c,w,h,s,hits,compact);
  const [x,y,z,f]=s.values, ca=Math.cos(s.yaw),sa=Math.sin(s.yaw),ce=Math.cos(s.elevation),se=Math.sin(s.elevation);
- const vertical=compact?.65:.84;
- const tier=k=>compact?(k-z)*.46:(k-1)*.92;
+ const vertical=compact?1.06:.84;
+ const tier=k=>(k-1)*.92;
  function projected(a,b,d){const depth=a*sa+b*ca;return{x:a*ca-b*sa,y:depth*se-d*vertical*ce,depth:depth*ce+d*vertical*se}}
  const boundary=[];
- for(const a of [-1.39,1.39])for(const b of [-1.39,1.39])for(const d of (compact?[-.13,.14]:[-1.00,1.08]))boundary.push(projected(a,b,d));
+ for(const a of [-1.39,1.39])for(const b of [-1.39,1.39])for(const d of [-1.06,1.08])boundary.push(projected(a,b,d));
  const xr=boundary.map(v=>v.x),yr=boundary.map(v=>v.y),xmin=Math.min(...xr),xmax=Math.max(...xr),ymin=Math.min(...yr),ymax=Math.max(...yr);
- const padX=compact?19:w<650?33:51,padY=compact?25:37;
- const k=Math.min((w-2*padX)/(xmax-xmin),(h-2*padY)/(ymax-ymin)),ox=(w-(xmax+xmin)*k)/2,oy=(h-(ymax+ymin)*k)/2;
- const p=(a,b,d)=>{const u=projected(a,b,d);return{x:ox+k*u.x,y:oy+k*u.y,depth:u.depth}};
+ const padX=compact?20:w<650?33:51,padY=compact?11:37;
+ const fitX=(w-2*padX)/(xmax-xmin),fitY=(h-2*padY)/(ymax-ymin),ky=Math.min(fitX,fitY);
+ const kx=compact?Math.min(fitX,ky*1.52):ky;
+ const ox=(w-(xmax+xmin)*kx)/2,oy=(h-(ymax+ymin)*ky)/2;
+ const p=(a,b,d)=>{const u=projected(a,b,d);return{x:ox+kx*u.x,y:oy+ky*u.y,depth:u.depth}};
  const edge=(a,b,color,width=1,dash=[])=>line(c,p(...a),p(...b),color,width,dash);
  const extent=1.23;
  const corners=[[-extent,-extent],[extent,-extent],[extent,extent],[-extent,extent]];
  function quad(d){return corners.map(([a,b])=>p(a,b,d))}
- if(!compact){
+ {
    for(const [a,b] of corners)edge([a,b,tier(0)-.12],[a,b,tier(2)],'#b193944d',1,[3,5]);
    // Alignment of the selected column makes the depth coordinate readable.
    edge([levels[x],levels[y],tier(0)],[levels[x],levels[y],tier(2)],'#f7baaa9c',1.25,[3,4]);
@@ -310,9 +359,15 @@ function drawSpace(c,w,h,s){
    const r=compact?5.8:activeTier?4.6:3.1;
    diamond(c,q,r,activeTier?'#dca79e':'#9b8386','#392a2e',.9);
  }
- for(let layer=0;layer<3;layer++){
-   if(compact&&layer!==z)continue;
+ const layerOrder=compact?[...[0,1,2].filter(i=>i!==z),z]:[0,1,2];
+ for(const layer of layerOrder){
    const d=tier(layer),active=layer===z,q=quad(d),bottom=quad(d-(active?.13:.075));
+   if(compact&&!active){
+     polygon(c,q,'#5d485028','#af8d9899',1.2);
+     edge([0,-extent,d],[0,extent,d],'#aa899153',1);
+     edge([-extent,0,d],[extent,0,d],'#aa899153',1);
+     continue;
+   }
    for(let j=0;j<4;j++){
      const n=(j+1)%4;
      if((q[n].x-q[j].x)>0)continue;
@@ -341,8 +396,19 @@ function drawSpace(c,w,h,s){
      hits.push({x:bx,y:by,kind:'rail',value:[2,layer],radius:Math.hypot(width/2,height/2),box:[width/2,height/2]});
    }
  }
- // The two axes follow the front edges of the active layer at any camera angle.
- for(let axis=0;axis<2;axis++){
+ // The phone uses named axis selectors below the plot. A vertical key shows the depth.
+ if(compact){
+   for(let layer=0;layer<3;layer++){
+     const left=quad(tier(layer)).reduce((a,b)=>a.x<b.x?a:b);
+     const tx=clamp(left.x-17,14,w-14),ty=clamp(left.y,12,h-12);
+     line(c,{x:tx+10,y:ty},left,layer===z?'#efb4a9':'#a1858b',1);
+     c.fillStyle=layer===z?'#f7bba8':'#3e3036';c.fillRect(tx-12,ty-8,24,16);
+     txt(c,tx,ty,'Z'+(layer+1),layer===z?'#38232a':'#ead9d0',10,'center',true);
+     hits.push({x:tx,y:ty,kind:'rail',value:[2,layer],radius:13});
+   }
+ }
+ // Desktop axis ticks follow the visible edges during rotation.
+ for(let axis=0;!compact&&axis<2;axis++){
    const direction=axis===0?Math.sign(ca)||1:Math.sign(sa)||1,outer=direction*1.35;
    const at=n=>axis===0?p(n,outer,tier(z)):p(outer,n,tier(z));
    const a=at(-1.16),b=at(1.16);line(c,a,b,axisColors[axis],1);
@@ -360,7 +426,7 @@ function drawSpace(c,w,h,s){
    c.fillStyle='#372a30';c.fillRect(cx-tw,cy-8,tw*2,16);txt(c,cx,cy,name,axisColors[axis],compact?11:12,'center',true);
    hits.push({x:cx,y:cy,kind:'cycle',value:axis,radius:12});
  }
- const selected=p(s.coords[0]-1,s.coords[1]-1,compact?tier(z):tier(s.coords[2]));
+ const selected=p(s.coords[0]-1,s.coords[1]-1,tier(s.coords[2]));
  beacon(c,selected,f,compact?1.04:1.13);
  if(!compact&&w>=630){
    const text=formats[f],tw=Math.max(82,Math.ceil(text.length*7.9+18)),dir=selected.x>w*.58?-1:1;
@@ -463,11 +529,18 @@ function hint(hit=null){
     else if(hit.kind==='rail'){const [a,n]=hit.value;t=dimensions[a].key+' · '+dimensions[a].items[n][0]}
     else t='Следующий вариант · '+dimensions[hit.value].name;
   }else if(state.mode==='slice')t='Выберите точку. Стрелки переключают слой сотрудничества.';
-  else t=small.matches?'На экране один слой. Коснитесь узла или поверните слой движением вбок.':'Вращайте карту мышью. Нажмите на узел или метку слоя Z.';
+  else t=small.matches?'Выберите точку на ярком слое или переключите слой ниже.':'Вращайте карту мышью. Нажмите на узел или метку слоя Z.';
   byId('gesture-hint').textContent=t;
 }
+const cameraMenu=byId('camera-menu'),toolsPanel=byId('map-tools');
+function showCameraTools(open){
+ cameraMenu.setAttribute('aria-expanded',String(open));toolsPanel.dataset.expanded=String(open);
+}
+cameraMenu.onclick=()=>showCameraTools(toolsPanel.dataset.expanded!=='true');
 function changeMode(mode){
-  state.mode=mode;orbit=null;hits=[];byId('volume').setAttribute('aria-pressed',mode==='volume');byId('slice').setAttribute('aria-pressed',mode==='slice');
+  state.mode=mode;
+  byId('map-mobile-intro').textContent=mode==='slice'?'Коснитесь ячейки, чтобы увидеть сценарий. Слой можно сменить под картой.':'Поверните карту пальцем или коснитесь точки, чтобы увидеть свой сценарий.';
+  cameraMenu.hidden=mode==='slice';showCameraTools(false);orbit=null;hits=[];byId('volume').setAttribute('aria-pressed',mode==='volume');byId('slice').setAttribute('aria-pressed',mode==='slice');
   byId('camera').hidden=mode==='slice';byId('slice-nav').hidden=mode==='volume';hint();paintSoon();
 }
 function paintSoon(){if(c&&visible&&frame===null)frame=requestAnimationFrame(paint)}
@@ -526,7 +599,7 @@ canvas.addEventListener('pointercancel',endPointer);canvas.addEventListener('los
 canvas.addEventListener('pointerleave',()=>{if(!pointer){hint();canvas.classList.remove('target')}});
 
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(figure);else window.addEventListener('resize',resize);
- reduced.addEventListener('change',paintSoon);small.addEventListener('change',()=>{state.compact=small.matches;hint();resize()});
+ reduced.addEventListener('change',paintSoon);small.addEventListener('change',()=>{state.compact=small.matches;showCameraTools(false);hint();resize()});
  document.fonts?.ready.then(paintSoon);
  return {sync(next,show){
    state.compact=small.matches;
@@ -628,10 +701,18 @@ const partnerBtns=chips(byId('partner-picks'),entryChoices,i=>setValue(2,i));
 const formatBtns=formats.map((name,i)=>{
  const b=make('button','format-card');b.type='button';b.append(make('b','',name),make('small','',formatHints[i]));b.onclick=()=>setValue(3,i);byId('format-grid').append(b);return b;
 });
+const mobileAxes=['mobile-focus','mobile-request'].map((id,axis)=>{
+ const select=byId(id);
+ dimensions[axis].items.forEach(([label],i)=>{
+   const option=make('option','',label);option.value=String(i);select.append(option);
+ });
+ select.addEventListener('change',()=>setValue(axis,Number(select.value)));
+ return select;
+});
 const mapButtons=[...dimensions.map(d=>d.items.map(v=>v[0])),formats].map((opts,a)=>{
  if(a===2)return chips(byId('map-layers'),['Напрямую','До продажи','Совместный проект'],i=>setValue(2,i));
  const section=make('div','axis-row'),heading=make('h3','');heading.append(make('b','',a===3?'◇':dimensions[a].key),make('span','',a===3?'Формат':dimensions[a].name));
- const group=make('div','picks');group.setAttribute('role','group');group.setAttribute('aria-label',heading.textContent);section.append(heading,group);byId('map-picks').append(section);
+ section.dataset.axis=String(a);const group=make('div','picks');group.setAttribute('role','group');group.setAttribute('aria-label',heading.textContent);section.append(heading,group);byId('map-picks').append(section);
  return chips(group,opts,i=>setValue(a,i));
 });
 function setValue(axis,n){
@@ -640,7 +721,7 @@ function setValue(axis,n){
  if(page==='map'){renderMap();map.sync(values,true)}else{renderResult();flash(byId('plan'))}
  announce(caseInfo(values).short);
 }
-function renderMap(){mapButtons.forEach((group,i)=>mark(group,values[i]));const selected=caseInfo(values);byId('map-preview').textContent=selected.title;byId('map-question').textContent=selected.question}
+function renderMap(){mobileAxes.forEach((select,axis)=>{select.value=String(values[axis])});mapButtons.forEach((group,i)=>mark(group,values[i]));const selected=caseInfo(values);byId('map-preview').textContent=selected.title;byId('map-question').textContent=selected.question}
 function renderResult(){
  const [x,y,z,f]=values,r=caseInfo(values);
  mark(formatBtns,f);mark(partnerBtns,z);
