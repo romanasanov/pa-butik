@@ -194,10 +194,241 @@ dialog{background:var(--bg);color:var(--ink);border:1px solid var(--rule);border
 }
 @media(min-width:701px){.layer-bar .native-axis{display:none}}
 
+/* A dedicated entry for assessment, with the original route and map on either side. */
+.mast .tabs{grid-template-columns:1.13fr 1fr .9fr}
+.mast .tabs button{padding-inline:clamp(12px,1.3vw,23px)}
+.mast .tabs .dx-route-word,.mast .tabs .dx-long{font:inherit;margin:0;vertical-align:baseline;white-space:nowrap}
+.mast #nav-diagnostics{font-weight:550}
+.dx-entry{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin:16px 0 0;padding:14px 19px;border:1px solid #d5b9b0;background:#f3e7e1;color:var(--wine);text-align:left;font-size:17px;font-weight:500;line-height:1.2}
+.dx-entry:hover{border-color:var(--wine);background:#f8ede7}
+.dx-entry>span:last-child{font-size:22px;line-height:1}
+.dx-entry small{display:block;color:#68534c;font-weight:400;font-size:15px;margin-top:3px}
+.map-preview .dx-entry{padding:10px 0 2px;border:0;border-top:1px solid #d8c6bc;background:none;font-size:16px;margin-top:14px;min-height:44px}
+@media(min-width:701px) and (max-width:980px){
+ .mast .brand span,.mast .tabs svg{display:none}
+ .mast .tabs button{font-size:16px}
+}
+@media(max-width:700px){
+ .mast .tabs{grid-template-columns:.94fr 1.18fr .9fr}
+ .mast .tabs button{padding-inline:4px;gap:4px;font-size:clamp(14px,3.8vw,16px)}
+ .mast .tabs svg{display:none}
+ .mast .tabs button .dx-long{display:none}
+ .dx-entry{font-size:16px;padding:12px 14px}
+}
+@media(max-width:360px){.mast .tabs button{font-size:13px}}
+
+#dx-root {
+ --wine:#842d38;--dark:#65222e;--coral:#ffb2a7;--paper:#f8f5ef;--tint:#f4e9e3;
+ --ink:#251f1c;--sub:#635950;--line:#dcd2c7;--face:'Jost','Avenir Next',Arial,sans-serif;
+ --code:'JetBrains Mono',Menlo,monospace;--gutter:clamp(22px,6.1vw,106px);
+ color:var(--ink);background:var(--paper);font:400 18px/1.45 var(--face);min-height:100svh;
+ text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
+}
+#dx-root *,#dx-root *::before,#dx-root *::after{box-sizing:border-box}
+#dx-root [hidden],#dx-root[hidden]{display:none!important}
+#dx-root h1,#dx-root h2,#dx-root h3,#dx-root p{margin:0}
+#dx-root button,#dx-root input,#dx-root textarea{font:inherit;color:inherit;border:0;border-radius:0;background:transparent;padding:0}
+#dx-root button,#dx-root a,#dx-root summary{cursor:pointer;touch-action:manipulation}
+#dx-root a{color:inherit;text-decoration:none}
+#dx-root :is(a,button,summary,textarea,input):focus-visible{outline:2px solid #a35454;outline-offset:4px}
+#dx-root h1:focus,#dx-main:focus{outline:none}
+#dx-root h1,#dx-root h2,#dx-root h3{line-height:1.12;font-weight:470;letter-spacing:-.036em}
+#dx-root h1{font-size:clamp(40px,4.7vw,74px);font-weight:420;letter-spacing:-.05em;line-height:1.06;text-wrap:balance}
+#dx-root h1 em{font-style:normal;color:var(--wine)}
+#dx-root h2{font-size:clamp(25px,2.1vw,35px)}
+#dx-root h3{font-size:clamp(20px,1.55vw,25px)}
+#dx-root p{color:var(--sub);text-wrap:pretty}
+#dx-root .dx-skip{position:fixed;top:-100px;left:8px;z-index:5;padding:12px;background:white}
+#dx-root .dx-skip:focus{top:8px}
+.dx-shell{max-width:1640px;padding-inline:var(--gutter);margin:auto}
+.dx-head,.dx-brand,.dx-nav,.dx-foot,.dx-actions,.dx-bottom,.dx-searchline,.dx-unsure,.dx-figure,.dx-related{display:flex;align-items:center}
+.dx-head,.dx-foot,.dx-bottom,.dx-searchline,.dx-unsure,.dx-figure,.dx-related{justify-content:space-between}
+.dx-head{min-height:86px;border-bottom:1px solid var(--line);gap:22px;padding:13px 0}
+.dx-brand{gap:15px;flex-shrink:0}
+.dx-brand b{font-size:34px;line-height:1;font-weight:650;letter-spacing:-.065em}
+.dx-brand span{font-size:12px;color:var(--sub);padding-left:14px;line-height:1.18;border-left:1px solid #c9b9ae}
+.dx-nav{gap:clamp(20px,3vw,52px)}
+#dx-root .dx-nav a{min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;color:var(--sub);font-size:17px;font-weight:460}
+#dx-root .dx-nav a[aria-current=page]{color:var(--wine);border-color:var(--wine)}
+#dx-root .dx-nav a:hover{color:var(--wine)}
+#dx-root .dx-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;padding:12px 19px;min-height:46px;color:#fff9f3;background:var(--wine);font-size:16px;line-height:1.23;font-weight:480;transition:background .16s}
+#dx-root .dx-cta:hover{background:var(--dark)}
+.dx-cta span{font-size:21px;line-height:1}
+#dx-root .dx-return,#dx-root .dx-back,#dx-root .dx-text{display:inline-flex;align-items:center;min-height:44px;color:var(--wine);gap:8px;font-size:16px;font-weight:490}
+#dx-root :is(.dx-back,.dx-return,.dx-text):hover{text-decoration:underline;text-underline-offset:4px}
+#dx-trail{display:flex;align-items:center;gap:12px 24px;margin-top:8px;flex-wrap:wrap}
+#dx-context{flex:1;color:#685750;font-size:15px;line-height:1.35}
+#dx-root #dx-trail .dx-back{margin:0 0 0 auto}
+#dx-root #dx-trail .dx-back>span{display:none}
+@media(max-width:850px){
+ #dx-trail{gap:0 12px}
+ #dx-context{order:3;flex:0 0 100%;font-size:14px;background:#f1e8df;padding:8px 10px;margin:3px 0 6px}
+}
+.dx-hero{position:relative;display:grid;align-items:center;grid-template-columns:52% 48%;min-height:clamp(310px,27vw,434px);padding:clamp(26px,3.8vw,66px) 0}
+.dx-hero-copy{position:relative;z-index:1;pointer-events:none}
+#dx-root .dx-hero h1{font-size:clamp(56px,6.25vw,100px);line-height:1.00;letter-spacing:-.054em;font-weight:410}
+#dx-root .dx-hero p{font-size:clamp(18px,1.45vw,23px);line-height:1.35;max-width:24em;margin-top:22px}
+.dx-art{position:absolute;top:3%;bottom:3%;right:calc(var(--gutter)*-.63);width:56%;pointer-events:none}
+.dx-art canvas{position:absolute;width:100%;height:100%;inset:0;display:block}
+.dx-choose{padding:9px 0 0}
+#dx-root .dx-choose h2{font-size:clamp(23px,1.9vw,31px);letter-spacing:-.027em;font-weight:450;margin-bottom:20px}
+.dx-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(13px,1.5vw,25px)}
+.dx-level{position:relative;border:1px solid #ded2c9;background:#fdfbf7;display:flex;flex-direction:column;align-items:stretch;min-height:clamp(210px,16vw,266px);padding:clamp(20px,2vw,34px);transition:transform .23s,background .23s,border-color .2s}
+.dx-level:nth-child(2){background:#f9f0e9}.dx-level:nth-child(3){background:#f3eee6}
+.dx-figure{align-items:flex-start;margin-bottom:clamp(16px,1.8vw,26px)}
+.dx-figure canvas{height:clamp(51px,4.3vw,70px);width:clamp(51px,4.3vw,70px);margin-left:-3px}
+.dx-arr{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-size:28px;flex:none;color:var(--wine);transition:transform .2s}
+#dx-root .dx-level h3{font-size:clamp(29px,2.45vw,40px);font-weight:450}
+#dx-root .dx-level p{font-size:clamp(16px,1.19vw,19px);line-height:1.35;margin-top:9px;max-width:27em}
+@media(hover:hover){
+ #dx-root .dx-level:hover{background:#fffcf8;border-color:#a66a69;transform:translateY(-4px)}
+ #dx-root :is(.dx-level,.dx-record,.dx-task,.dx-related):hover .dx-arr{transform:translate(3px,-3px)}
+ #dx-root :is(.dx-record,.dx-task,.dx-related):hover :is(h2,h3){color:var(--wine)}
+}
+.dx-explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(25px,4vw,70px);margin-top:clamp(48px,5.4vw,84px);padding:34px 0;border-top:1px solid var(--line)}
+#dx-root .dx-explain p{margin-top:9px;line-height:1.45;font-size:17px}
+#dx-root .dx-explain .dx-text{margin-top:7px}
+.dx-foot{margin-top:clamp(40px,5.5vw,80px);padding:22px 0 calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);gap:18px;font-size:14px;color:var(--sub)}
+.dx-foot span span{margin:0 6px;color:#ac877c}
+#dx-root .dx-back{margin-top:18px}
+.dx-heading{margin:clamp(14px,2.2vw,36px) 0 clamp(26px,3vw,46px);max-width:1130px}
+#dx-root .dx-heading p{font-size:clamp(18px,1.42vw,23px);line-height:1.38;margin-top:14px;max-width:42em}
+.dx-tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(22px,4.2vw,72px);align-items:stretch}
+.dx-task,.dx-related{border-top:1px solid #cbb8ac;display:flex;justify-content:space-between;gap:22px;align-items:flex-start;padding:21px 0 25px}
+.dx-task:only-child{grid-column:1/-1}
+#dx-root .dx-task h2,#dx-root .dx-unsure h2{font-size:clamp(21px,1.75vw,29px);font-weight:480;line-height:1.2}
+#dx-root .dx-task p,#dx-root .dx-related p,#dx-root .dx-unsure p{margin-top:7px;font-size:17px;line-height:1.38}
+.dx-unsure{gap:26px;background:#f3ece4;padding:24px 28px;margin-top:25px}
+.dx-unsure .dx-cta{flex:none}
+.dx-info{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(295px,.88fr);gap:clamp(40px,6.5vw,112px);align-items:start}
+.dx-overline{display:block;color:var(--wine);font:500 12px/1.45 var(--code);text-transform:uppercase;letter-spacing:.055em;margin-bottom:12px}
+#dx-root .dx-proposal h1{font-size:clamp(40px,4.5vw,70px);max-width:19em}
+.dx-maincol{padding-top:8px}
+#dx-root .dx-maincol>p{margin-top:10px;font-size:clamp(17px,1.3vw,21px)}
+#dx-root .dx-maincol .dx-note{margin-top:19px;border-left:2px solid #ba8c80;color:#6b5350;padding-left:17px;font-size:16px}
+.dx-details{margin-top:28px;border-bottom:1px solid var(--line)}
+.dx-section{border-top:1px solid #d5c6bb}
+#dx-root .dx-section summary{padding:18px 2px 17px 0;font-weight:490;color:var(--wine);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.25;font-size:clamp(18px,1.45vw,23px)}
+.dx-section summary::-webkit-details-marker{display:none}
+.dx-section summary::after{content:'+';font-size:25px;font-weight:400;line-height:1}.dx-section[open] summary::after{content:'−'}
+.dx-detail-body{font-size:17px;padding:0 7px 21px 0}
+#dx-root .dx-detail-body h3{font-size:18px;font-weight:525;margin:17px 0 8px;letter-spacing:0}
+#dx-root .dx-detail-body p+p{margin-top:7px}
+.dx-detail-body ul{padding:0 0 0 20px;margin:6px 0 0;color:var(--sub)}
+.dx-detail-body li{margin:6px 0;padding-inline-start:4px}.dx-detail-body li::marker{color:#a9595b;font-size:.78em}
+.dx-aside{padding:clamp(22px,2.25vw,38px);background:#f3e8e1;border-top:2px solid var(--wine)}
+#dx-root .dx-aside h2{font-size:clamp(24px,2vw,32px)}
+#dx-root .dx-aside p{font-size:17px;margin-top:12px;line-height:1.4}
+#dx-root .dx-aside .dx-format{margin-top:22px;font-size:16px}
+#dx-root .dx-aside .dx-fb{font-size:15px;color:#754c4c;display:block;margin-top:15px}
+.dx-time{font-weight:430;display:block;font-size:clamp(31px,2.6vw,43px);letter-spacing:-.045em;line-height:1.15;color:var(--wine);margin:3px 0 12px}
+.dx-ask{margin-top:22px;border-top:1px solid #d6bfb7;padding-top:20px}
+#dx-root .dx-aside .dx-cta{margin-top:24px;width:100%}
+.dx-other{margin-top:34px}.dx-related{margin-top:13px}
+.dx-bottom{gap:12px;margin-top:32px;flex-wrap:wrap}
+#dx-root .dx-bottom .dx-back{margin-top:0}
+.dx-catalog-title{margin-top:clamp(24px,3.8vw,69px)}
+.dx-searchline{gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.dx-options{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+#dx-root .dx-options button{min-height:44px;color:#684544;font-size:16px;padding:7px 16px;border:1px solid #d8c8bd}
+#dx-root .dx-options button[aria-pressed=true]{background:var(--wine);color:#fffaf6;border-color:var(--wine)}
+.dx-search{min-width:min(100%,308px);border-bottom:1px solid #b39f92;display:flex;align-items:center;gap:12px;padding:0 5px}
+.dx-lens{position:relative;border:1.6px solid currentColor;width:14px;height:14px;display:inline-block;border-radius:50%;flex:none}
+.dx-lens:after{content:'';position:absolute;right:-5px;bottom:-3px;width:7px;height:1.5px;transform:rotate(45deg);background:currentColor}
+#dx-root .dx-search input{font-size:16px;height:46px;min-width:0;width:100%}
+#dx-root .dx-search input::placeholder{color:#736960}
+.dx-count{color:#715f54;font-size:14px;padding-block:5px 13px}
+.dx-records{border-bottom:1px solid var(--line)}
+.dx-record{display:grid;align-items:center;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(135px,.6fr) 32px;gap:clamp(20px,3vw,54px);padding:23px 0;border-top:1px solid var(--line)}
+#dx-root .dx-record h2{font-size:clamp(20px,1.55vw,27px);line-height:1.2;font-weight:490;letter-spacing:-.02em}
+.dx-record .dx-overline{font-size:10px;margin-bottom:6px}
+#dx-root .dx-record p{font-size:17px;line-height:1.36}.dx-meta{color:#6e5050;line-height:1.32;font-size:16px}
+.dx-empty{margin:28px 0}.dx-empty p{max-width:45em}#dx-root .dx-empty .dx-cta{margin:14px 20px 10px 0}
+#dx-root #dx-modal{max-width:540px;width:calc(100% - 24px);max-height:90dvh;padding:0;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;font:inherit}
+#dx-modal::backdrop{background:#221c1975}
+.dx-dialog{position:relative;padding:clamp(22px,3vw,39px)}
+#dx-root .dx-x{position:absolute;right:9px;top:9px;height:44px;width:44px;font-size:26px;line-height:1}
+#dx-root .dx-dialog h2{padding-right:22px}
+.dx-dialog label{display:block;margin:20px 0 10px;color:var(--sub);font-size:16px}
+#dx-root .dx-dialog textarea{display:block;width:100%;resize:vertical;min-height:120px;background:#fffdf9;border:1px solid #d1bcb2;padding:12px 14px;line-height:1.35;font-size:16px}
+#dx-root .dx-caption{font-size:15px;margin-top:12px}
+.dx-actions{gap:12px 20px;flex-wrap:wrap;margin-top:18px}
+#dx-status{font-size:14px;color:var(--wine);margin-top:8px}
+@media(max-width:1020px){
+ .dx-hero{min-height:288px}.dx-art{width:51%}
+ .dx-brand span{display:none}.dx-head{min-height:74px}
+ .dx-record{grid-template-columns:1fr 1.4fr 26px;gap:8px 26px;align-items:start}
+ .dx-record p{grid-column:2;grid-row:1/3}.dx-meta{grid-column:1;grid-row:2}.dx-record .dx-arr{grid-column:3;grid-row:1}
+ .dx-explain{grid-template-columns:1fr 1fr}.dx-explain>div:first-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+}
+@media(max-width:800px){
+ #dx-root{--gutter:clamp(16px,4.5vw,32px)}
+ .dx-info{grid-template-columns:1fr;gap:23px}
+ .dx-maincol{display:contents}.dx-info{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .dx-details{order:3}.dx-other{order:4}.dx-aside{order:2;margin-top:22px}
+ .dx-aside .dx-ask{margin-top:14px;padding-top:15px}
+ .dx-level{padding:18px}.dx-tasks{grid-template-columns:1fr}
+ .dx-record p{font-size:16px}
+ .dx-hero-copy{grid-column:1/3}.dx-art{width:45%}
+ #dx-root .dx-hero h1{font-size:6.9vw}#dx-root .dx-hero p{max-width:22em;font-size:17px}
+ .dx-options{flex-wrap:nowrap}
+ .dx-search{width:100%;margin-bottom:0}
+}
+@media(max-width:700px){
+ .dx-head{display:grid;grid-template-columns:1fr auto;gap:7px 10px;padding:12px 0 0}
+ .dx-brand b{font-size:29px}.dx-nav{grid-row:2;grid-column:1/-1;justify-content:stretch;gap:0}
+ #dx-root .dx-nav a{justify-content:center;min-height:44px;flex:1;font-size:16px}
+ #dx-root .dx-head .dx-cta{min-height:42px;padding:8px 13px;gap:13px;font-size:15px}
+ .dx-hero{display:block;min-height:0;padding:24px 0 18px}
+ #dx-root .dx-hero h1{font-size:clamp(38px,9vw,57px);line-height:1.02}
+ #dx-root .dx-hero p{max-width:32em;font-size:16px;line-height:1.3;margin-top:12px}
+ .dx-art{top:1%;right:calc(var(--gutter)*-.85);width:39%;height:clamp(108px,25vw,162px);mask-image:linear-gradient(to right,transparent 0%,black 32%)}
+ #dx-root .dx-choose h2{font-size:22px;margin-bottom:13px}
+ .dx-levels{grid-template-columns:1fr;gap:9px}
+ #dx-root .dx-level{display:grid;grid-template-columns:51px 1fr;column-gap:13px;row-gap:4px;align-items:start;min-height:0;padding:15px 32px 15px 13px}
+ .dx-figure{display:contents}.dx-figure .dx-arr{position:absolute;top:12px;right:12px;font-size:21px}
+ .dx-figure canvas{width:50px;height:50px;margin:0;grid-column:1;grid-row:1/3;align-self:center}
+ #dx-root .dx-level h3{font-size:25px;line-height:1.08;grid-column:2}
+ #dx-root .dx-level p{font-size:15px;line-height:1.25;grid-column:2;margin-top:0;max-width:36em}
+ .dx-explain{display:flex;flex-direction:column;gap:19px;margin-top:31px;padding-top:20px;padding-bottom:0}
+ #dx-root .dx-explain h2{font-size:23px}#dx-root .dx-explain .dx-text{margin:0}
+ #dx-root .dx-explain p{font-size:16px;margin-top:6px}
+ .dx-heading{margin:14px 0 24px}#dx-root .dx-heading h1{font-size:clamp(32px,8.35vw,46px);overflow-wrap:anywhere;letter-spacing:-.045em}
+ #dx-root .dx-heading p{font-size:17px;margin-top:9px;line-height:1.34}
+ #dx-root .dx-back{margin-top:7px}#dx-root .dx-back,#dx-root .dx-return{min-height:38px;font-size:15px}
+ .dx-task{gap:10px;padding:15px 0 18px}
+ #dx-root .dx-task h2{font-size:21px}#dx-root .dx-task p{font-size:16px}
+ .dx-unsure{display:block;margin-top:10px;padding:18px}.dx-unsure .dx-cta{margin-top:14px}
+ .dx-searchline{display:block;margin-bottom:4px}.dx-options{display:grid;grid-template-columns:repeat(4,auto);gap:3px;margin:16px 0 8px}
+ #dx-root .dx-options button{padding:5px;font-size:14px;line-height:1.1;min-width:0}
+ .dx-record{grid-template-columns:minmax(0,1fr) 25px;gap:6px 10px;padding:17px 0 19px}
+ .dx-record .dx-arr{grid-column:2;grid-row:1;font-size:23px}
+ .dx-record p{grid-column:1;grid-row:2}.dx-meta{grid-row:3;grid-column:1;color:var(--wine);font-size:15px}
+ #dx-root .dx-record p{font-size:16px}
+ .dx-overline{font-size:10px;line-height:1.55}
+ .dx-aside{padding:18px}#dx-root .dx-aside p,#dx-root .dx-maincol>p,.dx-detail-body{font-size:16px}
+ #dx-root .dx-aside .dx-format{margin-top:14px}
+ #dx-root .dx-aside .dx-cta{margin-top:17px}
+ .dx-bottom{margin-top:15px}
+ .dx-foot{font-size:12px;line-height:1.35;margin-top:35px}.dx-foot a{white-space:nowrap}
+ .dx-dialog label{margin-top:14px}.dx-dialog .dx-actions{gap:0;margin-top:12px}
+}
+@media(max-width:380px){
+ #dx-root .dx-options{grid-template-columns:1fr 1fr}
+ #dx-root .dx-level{grid-template-columns:38px 1fr;padding-left:9px;column-gap:9px}
+ .dx-figure canvas{width:37px;height:37px}
+ #dx-root .dx-hero h1{font-size:10.1vw}
+ .dx-art{width:32%;height:91px}
+}
+@media(prefers-reduced-motion:reduce){
+ #dx-root *{transition:none!important;animation:none!important}
+ #dx-root .dx-level:hover{transform:none}
+}
+
 </style></head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
-<div class="page"><header class="mast"><a class="brand" href="https://coachment.ru/" aria-label="К.О.Д. — на главную coachment.ru"><b>К.О.Д.</b><span>Ключи организационной<br>динамики</span></a><nav class="tabs" aria-label="Режим работы"><button id="nav-route" type="button" aria-controls="route" aria-pressed="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 5h12M8 12h9M8 19h6"/><path d="M3 5h.3M3 12h.3M3 19h.3" stroke-width="3"/></svg>Подбор формата</button><button id="nav-map" type="button" aria-controls="map-page" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg>3D-карта</button></nav></header>
+<div class="page" id="matrix-pages"><header class="mast"><a class="brand" href="https://coachment.ru/" aria-label="К.О.Д. — на главную coachment.ru"><b>К.О.Д.</b><span>Ключи организационной<br>динамики</span></a><nav class="tabs" aria-label="Режим работы"><button id="nav-route" type="button" aria-controls="route" aria-pressed="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 5h12M8 12h9M8 19h6"/><path d="M3 5h.3M3 12h.3M3 19h.3" stroke-width="3"/></svg><span class="dx-route-word">Подбор<span class="dx-long"> формата</span></span></button><button id="nav-diagnostics" type="button" aria-controls="dx-root">Диагностика</button><button id="nav-map" type="button" aria-controls="map-page" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg>3D-карта</button></nav></header>
 <main id="main" tabindex="-1">
 <section id="route" aria-label="Подбор формата">
 <nav class="steps" aria-label="Шаги подбора"><button data-step="0">Запрос</button><i></i><button data-step="1">Фокус</button><i></i><button data-step="2">Формат</button></nav>
@@ -210,6 +441,7 @@ dialog{background:var(--bg);color:var(--ink);border:1px solid var(--rule);border
 <section id="result-page" hidden aria-labelledby="result-title"><div class="hero"><h1 id="result-title" tabindex="-1">Как можем <em>поработать?</em></h1><p>Попробуйте разные форматы. Для каждого показаны первый шаг и то, с чем вы сможете продолжить работу.</p></div>
 <div class="context" id="result-context"></div>
 <div class="format-grid" id="format-grid" role="group" aria-label="Сравнить форматы работы"></div>
+<button type="button" class="dx-entry" id="assessment-work" hidden><span>Подобрать метод диагностики<small>Опросники, профили Hogan и диагностические интервью</small></span><span aria-hidden="true">→</span></button>
 <section id="partnership" class="people" aria-labelledby="people-title">
 <div class="people-head"><h2 id="people-title">Кто участвует</h2><div class="picks" id="partner-picks" role="group" aria-label="Как вы обращаетесь в К.О.Д."></div></div>
 <p class="invite" id="partner-lead"></p>
@@ -226,7 +458,7 @@ dialog{background:var(--bg);color:var(--ink);border:1px solid var(--rule);border
 <div class="mobile-axes"><label class="native-axis"><span class="field-name">Фокус</span><b class="field-value" id="mobile-focus-value" aria-hidden="true"></b><select id="mobile-focus" aria-label="Фокус"></select></label><label class="native-axis"><span class="field-name">Запрос</span><b class="field-value" id="mobile-request-value" aria-hidden="true"></b><select id="mobile-request" aria-label="Запрос"></select></label></div>
 <div class="layer-bar"><span class="layer-title"><span class="axis-prefix">Z · </span>Как работаем вместе</span><div id="map-layers" class="layer-options" role="group" aria-label="Как работаем вместе"></div><label class="native-axis"><span class="field-name">Как работаем вместе</span><b class="field-value" id="mobile-partnership-value" aria-hidden="true"></b><select id="mobile-partnership" aria-label="Как работаем вместе"></select></label></div>
 <div class="mapfoot" id="map-tools"><p id="gesture-hint"></p><div class="cam" id="camera"><button id="left" aria-label="Повернуть влево" title="Повернуть влево">←</button><button id="right" aria-label="Повернуть вправо" title="Повернуть вправо">→</button><button id="tilt" aria-label="Изменить наклон" title="Изменить наклон">↕</button><button id="reset" aria-label="Исходный ракурс" title="Исходный ракурс">⟲</button></div><div class="cam" id="slice-nav" hidden><button id="layer-back" aria-label="Предыдущий слой">←</button><span id="layer-no"></span><button id="layer-next" aria-label="Следующий слой">→</button></div></div></div>
-<div class="map-panel"><div class="map-preview"><span class="eyebrow">Сценарий в этой точке</span><h2 id="map-preview"></h2><p id="map-question"></p><button id="map-open" class="primary">Разобрать этот вариант <span aria-hidden="true">→</span></button></div><div id="map-picks"></div></div></div></section>
+<div class="map-panel"><div class="map-preview"><span class="eyebrow">Сценарий в этой точке</span><h2 id="map-preview"></h2><p id="map-question"></p><button id="map-open" class="primary">Разобрать этот вариант <span aria-hidden="true">→</span></button><button type="button" class="dx-entry" id="assessment-map" hidden><span>Подобрать метод диагностики</span><span aria-hidden="true">→</span></button></div><div id="map-picks"></div></div></div></section>
 </main></div>
 <dialog id="brief" aria-labelledby="brief-title"><div class="dialog-body"><div class="dialog-top"><span class="eyebrow">Для знакомства</span><button id="close-brief" aria-label="Закрыть" class="close">×</button></div><h2 id="brief-title">Мой запрос на встречу</h2><p class="brief-context" id="brief-context"></p><p id="brief-line"></p><label for="episode">Какой случай хотите разобрать?</label><textarea id="episode" rows="3" placeholder="Например, что решили на встрече и что произошло после неё…"></textarea><p class="private-note">Текст хранится в этой вкладке. Скопируйте или скачайте его перед закрытием.</p><div class="brief-actions"><button class="primary" id="copy-brief">Скопировать запрос</button><button class="text-btn" id="download-brief">Скачать .txt ↓</button></div><div class="contact"><span id="copy-status" role="status"></span><a id="contact-link" href="https://t.me/romanasanov" target="_blank" rel="noopener noreferrer">Открыть Telegram Романа ↗</a></div></div></dialog>
 <div id="live" class="sr" role="status" aria-live="polite"></div><noscript><style>.tabs,.steps,.example{display:none}</style><p class="nojs">Для интерактивного подбора включите JavaScript или <a href="https://t.me/romanasanov">обсудите свой запрос с Романом</a>.</p></noscript>
@@ -757,10 +989,10 @@ function setValue(axis,n){
  if(page==='map'){renderMap();map.sync(values,true)}else{renderResult();flash(byId('plan'))}
  announce(caseInfo(values).short);
 }
-function renderMap(){mobileAxes.forEach((select,axis)=>{select.value=String(values[axis]);byId(select.id+'-value').textContent=dimensions[axis].items[values[axis]][0]});mapButtons.forEach((group,i)=>mark(group,values[i]));const selected=caseInfo(values);byId('map-preview').textContent=selected.title;byId('map-question').textContent=selected.question}
+function renderMap(){show(byId('assessment-map'),values[3]===1);mobileAxes.forEach((select,axis)=>{select.value=String(values[axis]);byId(select.id+'-value').textContent=dimensions[axis].items[values[axis]][0]});mapButtons.forEach((group,i)=>mark(group,values[i]));const selected=caseInfo(values);byId('map-preview').textContent=selected.title;byId('map-question').textContent=selected.question}
 function renderResult(){
  const [x,y,z,f]=values,r=caseInfo(values);
- mark(formatBtns,f);mark(partnerBtns,z);
+ mark(formatBtns,f);mark(partnerBtns,z);show(byId('assessment-work'),f===1);
  byId('result-context').replaceChildren(...[situations[y].title,focusNames[x]].flatMap((t,i)=>{
    const b=make('button','',t+' ↺');b.setAttribute('aria-label','Изменить выбор: '+t);b.onclick=()=>go(i===0?'start':'focus');return i?[make('span','','·'),b]:[b];
  }));
@@ -791,6 +1023,13 @@ function render(focus){
    const h=byId(viewingMap?'map-title':page==='work'?'result-title':'pick-title');h.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});flash(h);
  }
 }
+function openDiagnostics(contextual){
+ const origin=page+'/'+draftTag(values);
+ const level=contextual?'/'+['org','team','person'][values[0]]:'';
+ location.hash='diag'+level+'?back='+encodeURIComponent(origin)+(contextual?'&from=choice':'');
+}
+byId('nav-diagnostics').onclick=()=>openDiagnostics(false);
+byId('assessment-map').onclick=byId('assessment-work').onclick=()=>openDiagnostics(true);
 byId('nav-route').onclick=()=>{if(page==='map'){const p=lastRoute;go(p?.page||'start',p?.values||values)}};
 byId('nav-map').onclick=()=>{if(page!=='map')go('map')};
 byId('map-open').onclick=()=>go('work');byId('try-example').onclick=()=>go('work',[1,1,0,1]);byId('pick-back').onclick=()=>go('start');
@@ -824,10 +1063,1025 @@ byId('download-brief').onclick=()=>{
 };
 function restore(){
  if(dialog.open)dialog.close();
- const target=decode();page=target.page;values=target.v;lastRoute=history.state?.lastRoute||null;render(true);
+ if(/^#diag(?:[/?]|$)/.test(location.hash)){
+   byId('matrix-pages').hidden=true;
+   sky.show(false);map.sync(values,false);return;
+ }
+ byId('matrix-pages').hidden=false;
+ const returning=byId('matrix-pages').hidden||!document.getElementById('dx-root').hidden;
+ const target=decode();page=target.page;values=target.v;lastRoute=history.state?.lastRoute||(returning&&page==='map'?lastRoute:null);render(true);
 }
 window.addEventListener('popstate',restore);
-window.addEventListener('hashchange',()=>{const r=decode();if(r.page!==page||draftTag(r.v)!==draftTag(values))restore()});
-lastRoute=history.state?.lastRoute||null;render(false);
+window.addEventListener('hashchange',()=>{
+ const r=decode();
+ if(/^#diag(?:[/?]|$)/.test(location.hash)||byId('matrix-pages').hidden||r.page!==page||draftTag(r.v)!==draftTag(values))restore();
+});
+lastRoute=history.state?.lastRoute||null;
+if(/^#diag(?:[/?]|$)/.test(location.hash))restore();else render(false);
 })();
-</script></body></html>
+</script>
+<div id="dx-root" hidden>
+  <div class="dx-shell">
+    <a class="dx-skip" href="#dx-main">К содержанию</a>
+    <header class="dx-head">
+      <a class="dx-brand" href="https://coachment.ru/" aria-label="На главную К.О.Д."><b>К.О.Д.</b><span>Ключи организационной<br>динамики</span></a>
+      <nav class="dx-nav" aria-label="Диагностика">
+        <a id="dx-start" href="#diag">Подбор по задаче</a>
+        <a id="dx-index" href="#diag/catalog">Каталог методов</a>
+      </nav>
+      <button class="dx-cta" data-invite>Обсудить задачу <span aria-hidden="true">↗</span></button>
+    </header>
+    <div id="dx-trail" hidden>
+      <a class="dx-return" id="dx-return" hidden>← К матрице</a>
+      <span id="dx-context" hidden></span>
+    </div>
+    <main id="dx-main" tabindex="-1"></main>
+    <footer class="dx-foot"><span>К.О.Д. <span aria-hidden="true">/</span> Диагностика и психометрика</span><a href="https://coachment.ru/" target="_blank" rel="noopener">coachment.ru ↗</a></footer>
+  </div>
+  <dialog id="dx-modal" aria-labelledby="dx-modal-title">
+    <div class="dx-dialog">
+      <button type="button" class="dx-x" id="dx-dismiss" aria-label="Закрыть">×</button>
+      <h2 id="dx-modal-title">Обсудить задачу</h2>
+      <label for="dx-note">Поправьте текст, если хотите уточнить ситуацию.</label>
+      <textarea id="dx-note" rows="7"></textarea>
+      <p class="dx-caption">Скопируйте запрос и отправьте его Роману в Telegram.</p>
+      <div class="dx-actions">
+        <button id="dx-copy" class="dx-cta">Скопировать запрос</button>
+        <a href="https://t.me/romanasanov" class="dx-text" target="_blank" rel="noopener noreferrer">Открыть Telegram ↗</a>
+      </div>
+      <div id="dx-status" role="status"></div>
+    </div>
+  </dialog>
+</div>
+<script>
+(()=>{
+'use strict';
+const methods=[
+  {
+    "id": "hogan",
+    "title": "Индивидуальная диагностика Hogan",
+    "lead": "Как вы руководите в обычной обстановке, что меняется под давлением и какие ценности влияют на решения.",
+    "result": "Стандартные отчёты Hogan и отдельный письменный анализ консультанта. На встрече соотнесём выводы с вашей ролью и выберем, что стоит изменить в работе.",
+    "parts": [
+      {
+        "title": "HPI · Стиль работы и лидерства",
+        "body": "HPI — Hogan Personality Inventory\nОписывает личностные особенности, проявляющиеся в повседневной профессиональной деятельности: как человек взаимодействует с другими, организует работу и реагирует на задачи.",
+        "items": [
+          "Привычный стиль профессионального поведения",
+          "Особенности взаимодействия и построения отношений",
+          "Личностные ресурсы и сильные стороны",
+          "Особенности, значимые для выполнения управленческой роли"
+        ],
+        "note": "",
+        "outcomes": [
+          "Понимание собственного стиля работы и лидерства",
+          "Основу для обсуждения соответствия особенностей человека требованиям роли",
+          "Ориентиры для профессионального и управленческого развития"
+        ],
+        "key": "hpi"
+      },
+      {
+        "title": "HDS · Поведение под давлением",
+        "body": "HDS — Hogan Development Survey\nОписывает поведенческие тенденции, которые могут становиться чрезмерными и снижать эффективность, особенно в условиях стресса, давления или ослабления самоконтроля.",
+        "items": [
+          "Потенциальные риски управленческого поведения",
+          "Реакции на напряжение и сложные обстоятельства",
+          "Особенности поведения, способные осложнять отношения",
+          "Тенденции, которые могут ограничивать дальнейшее развитие руководителя"
+        ],
+        "note": "",
+        "outcomes": [
+          "Понимание ситуаций, в которых сильные стороны могут превращаться в ограничения",
+          "Возможность распознавать собственные непродуктивные реакции",
+          "Основу для работы с управленческими рисками и повторяющимися сложностями во взаимодействии"
+        ],
+        "key": "hds"
+      },
+      {
+        "title": "MVPI · Мотивы и ценности",
+        "body": "MVPI — Motives, Values, Preferences Inventory\nИсследует мотивы, ценности и предпочтения, влияющие на профессиональные решения и выбор рабочей среды.",
+        "items": [
+          "Внутренние мотиваторы",
+          "Ценностные приоритеты",
+          "Предпочтения в отношении задач и условий работы",
+          "Особенности привлекательной для человека организационной культуры"
+        ],
+        "note": "",
+        "outcomes": [
+          "Понимание того, что поддерживает интерес и мотивацию",
+          "Основу для обсуждения карьерных и управленческих решений",
+          "Понимание совпадений и возможных противоречий между личными приоритетами и рабочей средой"
+        ],
+        "key": "mvpi"
+      },
+      {
+        "title": "Пакеты отчётов и разбор",
+        "body": "Доступны все пакеты отчётов — от Flash до расширенного Leadership Forecast. Конкретный пакет подбирается под задачу.",
+        "items": [
+          "Прохождение опросников и стандартные отчёты выбранного пакета",
+          "Расшифровка и интерпретация результатов",
+          "Индивидуальная обратная связь продолжительностью 1,5 часа",
+          "Авторский письменный аналитический отчёт консультанта дополнительно к стандартным отчётам Hogan"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      }
+    ],
+    "who": [
+      "person"
+    ],
+    "kind": "Hogan",
+    "duration": "1,5 часа",
+    "format": "Опросники Hogan и письменный анализ",
+    "deliver": "Выбираем пакет отчётов от Flash до Leadership Forecast. Вы проходите опросники, консультант интерпретирует результаты и проводит встречу один на один.",
+    "note": "",
+    "aliases": "Хоган Хогэн Хоган тест личность"
+  },
+  {
+    "id": "team-hogan",
+    "title": "Командная диагностика Hogan",
+    "lead": "Как участники дополняют друг друга, каких ролей не хватает и где под давлением могут возникнуть разногласия.",
+    "result": "Общий профиль команды. С ним проще обсудить распределение ролей, договориться о работе под давлением и наметить темы для командного развития.",
+    "parts": [
+      {
+        "title": "Что исследуем",
+        "body": "Командная диагностика объединяет результаты индивидуальной оценки участников и позволяет рассмотреть, как их особенности могут поддерживать или затруднять совместную работу.",
+        "items": [
+          "Командные роли. Представленность склонностей к достижению результата, практической оценке идей, инновациям, организации процессов и поддержанию отношений",
+          "Сочетание сильных сторон. В чём участники дополняют друг друга и какие значимые для работы команды роли могут быть недостаточно представлены",
+          "Общие ценности и мотиваторы. Что объединяет участников и какие приоритеты могут формировать нормы и культуру команды",
+          "Риски поведения под давлением. Какие индивидуальные тенденции могут усиливаться на уровне группы и затруднять её работу",
+          "Потенциальные зоны напряжения. Где различия в стилях, мотивации и предпочтениях могут создавать сложности во взаимодействии"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      },
+      {
+        "title": "Что можно обсудить с командой",
+        "body": "",
+        "items": [
+          "Общую картину командных ресурсов и ограничений",
+          "Понимание различий между участниками",
+          "Основу для обсуждения распределения ролей и способов совместной работы",
+          "Ориентиры для предупреждения непродуктивных реакций в стрессовых ситуациях",
+          "Содержательную основу для командной обратной связи, коучинга и развития"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      }
+    ],
+    "who": [
+      "team"
+    ],
+    "kind": "Hogan",
+    "duration": "",
+    "format": "Индивидуальные профили и командный анализ",
+    "deliver": "Сопоставляем результаты участников с задачами и историей команды. Состав участников и формат обратной связи согласуем с руководителем.",
+    "note": "Результаты описывают личностные предпосылки командной динамики. Для понимания происходящего в конкретной команде они рассматриваются вместе с её задачами, историей и организационным контекстом.",
+    "aliases": "Хоган Хогэн ценности команды мотивация командные роли"
+  },
+  {
+    "id": "potential",
+    "title": "Оценка потенциала",
+    "lead": "Как человек осваивает новое и справляется с более сложными задачами при смене роли.",
+    "result": "Ориентиры для решения о новой роли или кадровом резерве. Выделим задачи, на которых можно проверить готовность человека к следующему шагу.",
+    "parts": [
+      {
+        "title": "Пять сторон потенциала",
+        "body": "Обсудим, как человек работает с незнакомой задачей, осваивает новое и привлекает других к решению.",
+        "items": [
+          "Анализ",
+          "Изменения",
+          "Коммуникация",
+          "Драйв",
+          "Интерес"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      },
+      {
+        "title": "Когда пригодится",
+        "body": "",
+        "items": [
+          "Обсуждение готовности к более сложной роли",
+          "Определение направлений развития",
+          "Оценка потенциала при формировании кадрового резерва",
+          "Подготовка к изменениям в профессиональной деятельности"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      }
+    ],
+    "who": [
+      "person"
+    ],
+    "kind": "Оценка потенциала",
+    "duration": "1 час",
+    "format": "Оценка и индивидуальный разбор",
+    "deliver": "Вы проходите оценку и получаете результаты. На индивидуальной встрече обсуждаем, как они связаны с вашими рабочими задачами.",
+    "note": "Компетенции описывают то, что человек уже умеет. Потенциал помогает обсудить, как он будет осваивать более сложные задачи.",
+    "aliases": "карьера преемник резерв назначение повышение"
+  },
+  {
+    "id": "motivation",
+    "title": "Профессиональная мотивация",
+    "lead": "Какие задачи и условия поддерживают интерес человека к работе и что влияет на его желание остаться.",
+    "result": "Темы для разговора о развитии, адаптации или удержании сотрудника. Выберем, какие изменения в его работе стоит обсудить в первую очередь.",
+    "parts": [
+      {
+        "title": "Факторы мотивации",
+        "body": "Какими условиями человек дорожит сейчас и что поможет ему сохранить интерес к работе?",
+        "items": [
+          "Признание и карьерные возможности",
+          "Сложные задачи и самостоятельность",
+          "Творчество и профессиональное развитие",
+          "Понятная организация работы и условия труда",
+          "Доход",
+          "Отношения в команде и польза работы"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      },
+      {
+        "title": "Когда пригодится",
+        "body": "",
+        "items": [
+          "Понимание индивидуальной мотивации",
+          "Обсуждение подходящих задач и условий работы",
+          "Адаптация сотрудника",
+          "Подготовка плана развития",
+          "Работа с вовлечённостью и удержанием"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      }
+    ],
+    "who": [
+      "person"
+    ],
+    "kind": "Опросник",
+    "duration": "1 час",
+    "format": "Опросник и индивидуальный разбор",
+    "deliver": "Вы проходите оценку и получаете результаты. На индивидуальной встрече обсуждаем, как они связаны с вашими рабочими задачами.",
+    "note": "",
+    "aliases": "вовлечённость адаптация удержание"
+  },
+  {
+    "id": "burnout",
+    "title": "Оценка профессионального выгорания",
+    "lead": "Какие признаки истощения проявляются в работе и как они связаны с нагрузкой и условиями труда.",
+    "result": "Основания для обсуждения нагрузки, рабочих условий и следующего шага с руководителем или консультантом.",
+    "parts": [
+      {
+        "title": "Что исследуем",
+        "body": "Рассматриваются усталость, негативные эмоции, сомнения в профессиональных возможностях, отвлекаемость и снижение интереса к работе. Дополнительно исследуются удовлетворённость рабочими условиями и отношение к компании.",
+        "items": [],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      },
+      {
+        "title": "Когда пригодится",
+        "body": "",
+        "items": [
+          "Обсуждение состояния человека в рабочем контексте",
+          "Выявление факторов, связанных с истощением",
+          "Определение направлений изменений в нагрузке и условиях работы",
+          "Подготовка дальнейшей консультационной работы"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      }
+    ],
+    "who": [
+      "person"
+    ],
+    "kind": "Опросник",
+    "duration": "1 час",
+    "format": "Опросник и индивидуальный разбор",
+    "deliver": "Вы проходите оценку и получаете результаты. На индивидуальной встрече обсуждаем, как они связаны с вашими рабочими задачами.",
+    "note": "",
+    "aliases": "усталость состояние истощение перегрузка"
+  },
+  {
+    "id": "values",
+    "title": "Ценности сотрудника или руководителя",
+    "lead": "Какие из 15 ценностей влияют на профессиональный выбор и насколько рабочая среда им отвечает.",
+    "result": "Профиль ценностных приоритетов и вопросы для обсуждения карьеры, роли или расхождений в ожиданиях коллег.",
+    "parts": [
+      {
+        "title": "Как использовать профиль 15 ценностей",
+        "body": "Например, при выборе из двух предложений о работе можно сопоставить свои приоритеты с тем, как в каждой компании ставят задачи, принимают решения и оценивают вклад.",
+        "items": [],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      },
+      {
+        "title": "Когда пригодится",
+        "body": "",
+        "items": [
+          "Обсуждение карьерных и управленческих решений",
+          "Понимание предпочитаемой рабочей среды",
+          "Исследование совпадений и различий ценностей участников команды",
+          "Работа с профессиональными выборами"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      }
+    ],
+    "who": [
+      "person"
+    ],
+    "kind": "Опросник",
+    "duration": "1 час",
+    "format": "Опросник и индивидуальный разбор",
+    "deliver": "Вы проходите оценку и получаете результаты. На индивидуальной встрече обсуждаем, как они связаны с вашими рабочими задачами.",
+    "note": "",
+    "aliases": "культура среда 15 ценностей"
+  },
+  {
+    "id": "talents",
+    "title": "Оценка талантов",
+    "lead": "Какие из 22 талантов человек проявляет в работе и на какие сильные стороны может опереться в новой роли.",
+    "result": "Ориентиры для выбора задач и направления развития. При сопоставлении профилей можно обсудить, как коллеги дополняют друг друга.",
+    "parts": [
+      {
+        "title": "Как использовать профиль 22 талантов",
+        "body": "Разберём рабочую ситуацию, в которой удалось добиться результата. Обсудим, какие сильные стороны помогли и где ещё их можно применить.",
+        "items": [],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      },
+      {
+        "title": "Когда пригодится",
+        "body": "",
+        "items": [
+          "Выявление ресурсов руководителя или сотрудника",
+          "Выбор направлений развития",
+          "Обсуждение профессиональной роли",
+          "Подготовка коучинговой работы",
+          "Понимание различий и взаимодополнения участников команды"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      }
+    ],
+    "who": [
+      "person"
+    ],
+    "kind": "Опросник",
+    "duration": "1 час",
+    "format": "Опросник и индивидуальный разбор",
+    "deliver": "Вы проходите оценку и получаете результаты. На индивидуальной встрече обсуждаем, как они связаны с вашими рабочими задачами.",
+    "note": "",
+    "aliases": "22 таланта ресурсы сильные стороны коучинг"
+  },
+  {
+    "id": "risks",
+    "title": "Оценка деструкторов",
+    "lead": "Какие привычные реакции могут мешать работе и отношениям, особенно в напряжённых ситуациях.",
+    "result": "Профиль по 20 деструкторам. На примерах из работы определим, в каких ситуациях стоит попробовать другой способ действия.",
+    "parts": [
+      {
+        "title": "Что такое деструкторы",
+        "body": "Так называют привычные способы поведения, которые в некоторых условиях начинают мешать работе. Например, внимание к деталям под давлением может превратиться в контроль каждого шага коллег.",
+        "items": [],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      },
+      {
+        "title": "Когда пригодится",
+        "body": "",
+        "items": [
+          "Обсуждение управленческих рисков",
+          "Исследование повторяющихся сложностей во взаимодействии",
+          "Развитие осознанности в отношении собственного поведения",
+          "Определение направлений индивидуальной работы"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      }
+    ],
+    "who": [
+      "person"
+    ],
+    "kind": "Опросник",
+    "duration": "1 час",
+    "format": "Опросник и индивидуальный разбор",
+    "deliver": "Вы проходите оценку и получаете результаты. На индивидуальной встрече обсуждаем, как они связаны с вашими рабочими задачами.",
+    "note": "",
+    "aliases": "20 деструкторов поведение стресс ограничения риски конфликт"
+  },
+  {
+    "id": "skills",
+    "title": "Компетенции и стили взаимодействия",
+    "lead": "Как человек руководит, работает в команде и справляется с изменениями. Модель оценки выбираем под требования роли.",
+    "result": "Индивидуальные отчёты по выбранным моделям и приоритеты для плана развития. В модели из 13 управленческих компетенций отчёт включает индикаторы поведения.",
+    "parts": [
+      {
+        "title": "Корпоративные компетенции · 12",
+        "body": "Обсуждение профессионального поведения, сильных сторон и направлений развития в соответствии с задачами компании.",
+        "items": [
+          "Руководство людьми",
+          "Реализацию инноваций",
+          "Проактивную позицию",
+          "Планирование деятельности",
+          "Персональную ответственность",
+          "Открытое мышление",
+          "Организацию работы",
+          "Организационную гибкость",
+          "Контроль исполнения",
+          "Исполнительскую дисциплину",
+          "Формирование культуры",
+          "Эффективную коммуникацию"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": "corp"
+      },
+      {
+        "title": "Управленческие компетенции · 9",
+        "body": "Диагностика руководителей, обсуждение управленческого профиля и подготовка индивидуального плана развития.",
+        "items": [
+          "Лидерство и управление",
+          "Организацию работы",
+          "Создание команды и работу с ней",
+          "Коммерческое мышление и развитие бизнеса",
+          "Системное мышление и отношение к изменениям",
+          "Партнёрство и сотрудничество",
+          "Стремление к развитию",
+          "Экспертизу в общении и эффективность коммуникаций",
+          "Ориентацию на результат и ответственность"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": "manager"
+      },
+      {
+        "title": "Цифровые компетенции · 9",
+        "body": "Обсуждение готовности работать в изменяющейся среде и развивать способы работы, связанные с цифровой трансформацией.",
+        "items": [
+          "Оценку данных и критическое мышление",
+          "Ориентацию на клиента и понимание клиента",
+          "Эффективность и результативность",
+          "Работу в команде",
+          "Открытость к новому",
+          "Запуск нового, инновационность и креативность",
+          "Обучаемость",
+          "Драйв и позитивный настрой",
+          "Гибкость"
+        ],
+        "note": "Формат исследует поведенческие предпосылки работы в цифровой среде. Проверка владения конкретными программами и техническими инструментами в этот перечень не входит.",
+        "outcomes": [],
+        "key": "digital"
+      },
+      {
+        "title": "Управленческие компетенции · 13",
+        "body": "Подробное обсуждение управленческого профиля и приоритетов развития руководителя. Отчёт включает индикаторы компетенций.",
+        "items": [
+          "Творческие способности",
+          "Умение мыслить в перспективе",
+          "Саморазвитие",
+          "Способность действовать в условиях неопределённости",
+          "Непрерывные улучшения",
+          "Достижение результата",
+          "Работу в команде",
+          "Ориентацию на клиента",
+          "Системное мышление",
+          "Понимание бизнеса",
+          "Коммуникацию и убеждение",
+          "Руководство командой",
+          "Лидерство"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": "indicators"
+      },
+      {
+        "title": "Стили командного взаимодействия · 6",
+        "body": "Обсуждение привычных способов участия в командной работе, влияния на других и построения взаимодействия.",
+        "items": [
+          "Стратегический",
+          "Демонстративный",
+          "Дипломатичный",
+          "Манипулятивный",
+          "Сотрудничающий",
+          "Доминирующий"
+        ],
+        "note": "Названия приведены в терминологии разработчика. Индивидуальный отчёт о стиле участника рассматривается отдельно от диагностики команды как целого. Командные выводы требуют сопоставления результатов участников и анализа контекста их совместной работы.",
+        "outcomes": [],
+        "key": "styles"
+      }
+    ],
+    "who": [
+      "person"
+    ],
+    "kind": "Опросник",
+    "duration": "1 час",
+    "format": "Опросник и индивидуальный разбор",
+    "deliver": "Выбираем модель и требования к роли. После опросника вы получаете отчёты и разбираете результаты с консультантом в контексте своего профессионального запроса.",
+    "note": "",
+    "aliases": "оценка компетенций управление командой стили командного взаимодействия индикаторы"
+  },
+  {
+    "id": "interviews",
+    "title": "Диагностические интервью",
+    "lead": "Где останавливаются решения, как распределяется влияние и почему одна и та же трудность возвращается.",
+    "result": "Системная картина происходящего в команде или организации. Вы увидите, где расходятся мнения, какие ситуации повторяются и что важно обсудить до следующего решения.",
+    "parts": [
+      {
+        "title": "Что обсуждаем",
+        "body": "Диагностические интервью позволяют исследовать происходящее в команде или организации через опыт её участников и контекст их совместной работы.",
+        "items": [
+          "Бизнес-контекст и текущие задачи",
+          "История возникновения сложностей",
+          "Роли, полномочия и ответственность",
+          "Отношения руководителя, команды и других участников",
+          "Доверие, напряжение и конфликты",
+          "Повторяющиеся способы взаимодействия",
+          "Неформальное влияние",
+          "Связь стратегии, структуры, процессов и реального поведения людей"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      },
+      {
+        "title": "Как проверяем гипотезы",
+        "body": "Психодинамическая перспектива позволяет формулировать и проверять гипотезы о том, как тревога, отношения с авторитетом, неформальные роли и повторяющиеся сценарии связаны с происходящим в организации.",
+        "items": [],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      },
+      {
+        "title": "Как использовать выводы",
+        "body": "",
+        "items": [
+          "Увидеть взаимосвязи между отдельными трудностями",
+          "Понять различия в восприятии ситуации участниками",
+          "Выявить повторяющиеся организационные и командные сценарии",
+          "Определить вопросы, требующие дальнейшего обсуждения и работы",
+          "Подготовить основу для управленческих решений, командного развития и изменений"
+        ],
+        "note": "",
+        "outcomes": [],
+        "key": ""
+      }
+    ],
+    "who": [
+      "team",
+      "org"
+    ],
+    "kind": "Интервью",
+    "duration": "до 1,5 часа",
+    "format": "Одно интервью",
+    "deliver": "Беседуем с руководителем и участниками команды. Сопоставляем их опыт и представления об одном и том же рабочем эпизоде с задачами бизнеса.",
+    "note": "",
+    "aliases": "организация процесс процессы роли стратегия ответственность доверие конфликты полномочия сопротивление психодинамика системная диагностика"
+  }
+];
+const levels = [
+  {id:'person', title:'Человека', label:'Человек', intro:'Стиль руководства, потенциал, мотивация и поведение под давлением.', prompt:'Что важно понять о человеке?', hint:'Выберите задачу для себя, руководителя или сотрудника.'},
+  {id:'team', title:'Команду', label:'Команда', intro:'Распределение ролей, разногласия и то, как люди действуют вместе.', prompt:'Что происходит в команде?', hint:'Выберите ситуацию, которую вы хотели бы обсудить с коллегами.'},
+  {id:'org', title:'Организацию', label:'Организация', intro:'Исполнение решений, неформальное влияние и сопротивление изменениям.', prompt:'Где возникла сложность?', hint:'Выберите, какое управленческое решение вы хотите подготовить.'}
+];
+
+const tasks = {
+ person:[
+  {id:'move',title:'Понять, готов ли человек к новой роли',sample:'Хочу предложить сотруднику возглавить направление.',method:'potential',reason:'В новой роли человеку предстоит решать задачи, с которыми он ещё не сталкивался. Оценка покажет, на что можно опереться при переходе и где потребуется поддержка.',ask:'Какие две задачи на новой должности будут для человека самыми непривычными?',next:'skills',difference:'Если требования к должности уже описаны, можно отдельно сопоставить с ними текущие компетенции.',part:'manager'},
+  {id:'leader',title:'Разобраться в своём стиле руководства',sample:'Что видят мои коллеги и что меняется, когда я под давлением?',method:'hogan',reason:'Профили Hogan помогают сопоставить повседневное поведение, реакции на стресс и личные приоритеты. Обсудим, как это сочетание проявляется в вашей управленческой роли.',ask:'Какое недавнее решение вызвало у коллег неожиданную для вас реакцию?',next:'risks',difference:'Если вас интересует одна повторяющаяся реакция под давлением, можно начать с более узкой оценки поведения.'},
+  {id:'drive',title:'Понять, что поддерживает интерес к работе',sample:'Хочу обсудить с сильным сотрудником, что поможет ему остаться.',method:'motivation',reason:'Чтобы подготовить разговор об удержании, разберём, какие условия работы особенно важны человеку сейчас и на какие из них можно повлиять.',ask:'Когда человек в последний раз работал с явным интересом? Что тогда было по-другому?',next:'values',difference:'Если выбор касается компании, профессии или карьерного пути, полезно изучить более устойчивые приоритеты.'},
+  {id:'energy',title:'Разобраться с усталостью и перегрузкой',sample:'Стало трудно сосредоточиться даже на привычных задачах.',method:'burnout',reason:'Разберём рабочую нагрузку, изменения в самочувствии на работе и условия, при которых появляется истощение. Это поможет подготовить разговор о том, что можно изменить.',ask:'Что в задачах, режиме работы или требованиях изменилось за последнее время?',next:'motivation',difference:'Если сил достаточно, но сами задачи потеряли смысл, можно исследовать мотивацию.'},
+  {id:'choice',title:'Выбрать подходящую роль или рабочую среду',sample:'Есть два предложения. Хочу понять, какое из них мне ближе.',method:'values',reason:'Сопоставим личные ценности с реальными условиями каждой роли. Так можно определить, что важно уточнить до принятия решения.',ask:'Что вам будет особенно трудно потерять при переходе?',next:'hogan',part:'mvpi',difference:'Для более широкой картины можно рассмотреть мотивы и ценности вместе с поведенческим профилем Hogan.'},
+  {id:'strength',title:'Найти сильные стороны и опору для развития',sample:'Хочу понять, какие задачи мне стоит брать на себя чаще.',method:'talents',reason:'Разберём, какие способы работы даются вам легче и в каких задачах они приносят результат. Из этого можно составить план развития или запрос на коучинг.',ask:'С какой задачей коллеги чаще всего приходят именно к вам?',next:'skills',part:'corp',difference:'Если есть конкретный профиль должности, можно обсудить сильные стороны в терминах корпоративных компетенций.'},
+  {id:'pressure',title:'Изменить реакцию, которая мешает работе',sample:'В сложный момент я начинаю контролировать каждый шаг команды.',method:'risks',reason:'Найдём поведенческие тенденции, которые усиливаются в напряжённой ситуации, и разберём их последствия на конкретном эпизоде.',ask:'Как обычно начинается такой эпизод и в какой момент вам хотелось бы действовать иначе?',next:'hogan',part:'hds',difference:'HDS в составе Hogan помогает связать реакцию под давлением с общим стилем руководства.'},
+  {id:'profile',title:'Оценить компетенции и составить план развития',sample:'Нужно понять, что развивать в текущей должности.',method:'skills',reason:'Сначала выберем модель под задачу. Для общего управленческого профиля подойдут девять компетенций. Для подробного обсуждения индикаторов есть модель из тринадцати.',ask:'По каким действиям коллеги поймут, что человек стал успешнее в своей роли?',next:'potential',difference:'Если основная неопределённость связана с переходом на следующий уровень, отдельно рассмотрим потенциал.'}
+ ],
+ team:[
+  {id:'roles',title:'Распределить роли в команде',sample:'Идей много, но некому довести их до результата.',method:'team-hogan',reason:'Сопоставим индивидуальные профили участников. Увидим, к каким ролям тяготеет каждый, где люди дополняют друг друга и какие функции остаются без внимания.',ask:'Какая важная работа в команде чаще всего остаётся без ответственного?',next:'interviews',difference:'Если роли формально закреплены, но договорённости расходятся с практикой, стоит восстановить конкретный рабочий эпизод.'},
+  {id:'pattern',title:'Разобрать повторяющийся конфликт',sample:'На совещании договорились, а после встречи каждый делает по-своему.',method:'interviews',reason:'Участники могут по-разному понимать одно решение. В отдельных беседах восстановим ход событий и сравним ожидания о полномочиях и ответственности.',ask:'Какое последнее решение команда поняла по-разному и чем это обернулось?',next:'team-hogan',difference:'Если важно понять различия в стилях участников и общие риски под давлением, добавим командный профиль.'},
+  {id:'tension',title:'Понять, как команда действует под давлением',sample:'При срыве сроков мы перестаём слышать друг друга.',method:'team-hogan',reason:'Рассмотрим, какие реакции участников могут усиливать друг друга в момент стресса. Обсудим на вашем примере, что команде стоит заранее согласовать.',ask:'Как меняется поведение команды, когда сроки сжимаются?',next:'interviews',difference:'Если вы хотите выяснить, как возникла такая практика и что её поддерживает, начнём с истории рабочих эпизодов.'},
+  {id:'member',title:'Понять, как один участник влияет на остальных',sample:'Руководитель хочет увидеть свой привычный способ участия в обсуждении.',method:'skills',focus:'styles',reason:'Начнём с индивидуального профиля по шести стилям взаимодействия. Он даёт язык для разговора о поведении конкретного участника. Для выводов обо всей команде нужно услышать и остальных.',ask:'В каком обсуждении участие этого человека заметно изменило ход разговора?',next:'team-hogan',difference:'Общий профиль нужен, если вопрос касается сочетания стилей и ролей всех участников.'}
+ ],
+ org:[
+  {id:'execution',title:'Понять, почему решения остаются на бумаге',sample:'Стратегию утвердили, а подразделения продолжают работать по-старому.',method:'interviews',reason:'Проследим путь одного решения от руководства до исполнителей. Сравним, как участники поняли приоритеты, чьего согласия ждали и на каком шаге работа остановилась.',ask:'Какое решение должно было изменить работу сразу нескольких подразделений? Что дошло до исполнения?'},
+  {id:'borders',title:'Разобраться в конфликте между подразделениями',sample:'Продажи и производство по-разному видят причины срыва сроков.',method:'interviews',reason:'Восстановим цепочку передачи работы между подразделениями. Сопоставим формальные полномочия, реальные договорённости и ожидания обеих сторон.',ask:'Вспомните один заказ или проект, на котором разногласия проявились особенно отчётливо.'},
+  {id:'change',title:'Выяснить, что мешает изменениям',sample:'После реорганизации решения по-прежнему согласуют с прежним руководителем.',method:'interviews',reason:'Сравним формальную структуру с тем, как в действительности принимают решения. Проверим, как на изменения влияют прежние роли, доверие и отношения с руководителями.',ask:'Что должно было измениться после перехода и что по-прежнему происходит как раньше?'}
+ ]
+};
+// A gently moving field of lines and points, drawn in brand colours.
+function landscape(c,w,h,t,focus=-1){
+  c.clearRect(0,0,w,h);
+  const rows=46,cols=108;
+  const phase=t*.30;
+  function project(u,v){
+    const shift=u+.13*(v-.5);
+    const amplitude=Math.sin(shift*6.8+1.4*v-.9+phase*.18);
+    const peak=Math.exp(-((shift-.59-.035*Math.cos(phase))**2)/.024-((v-.59)**2)/.16);
+    const swell=Math.exp(-((shift-.24)**2)/.019-((v-.26)**2)/.18);
+    const ripple=.034*Math.sin(13*u+5*v+phase);
+    const x=.04+u*.88+v*.08;
+    let y=.33+.52*v-amplitude*.105-.444*peak+.15*swell+ripple+.12*Math.cos(8*u-1.6*v+phase*.25);
+    y+=.06*Math.sin(5.3*u-3.1*v+.24*phase);
+    return {x:x*w,y:(y*.85+.045)*h};
+  }
+  const fade=(u,v)=>Math.min(1,u*7,(1-u)*7)*(.4+.6*Math.sin(v*Math.PI*.85));
+  const light=focus<0?.85:1;
+  const pointSize=Math.max(.56,Math.min(w/680,1.3));
+  for(let row=0;row<=rows;row++){
+    const v=row/rows;
+    const points=[];
+    for(let i=0;i<=cols;i++)points.push(project(i/cols,v));
+    if(row%3===0){
+      c.beginPath();
+      points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));
+      c.strokeStyle='rgba(141,48,57,.15)';c.lineWidth=.6;c.stroke();
+    }
+    c.fillStyle=row%5===0?'#802431':'#954146';
+    for(let i=0;i<=cols;i++){
+      const u=i/cols,p=points[i];
+      const nearby=focus>=0?Math.exp(-((u-.24-focus*.26)**2)/.022):0;
+      const radius=pointSize*(.66+.42*v+nearby*.56);
+      c.globalAlpha=fade(u,v)*(.68+nearby*.27)*light;
+      c.beginPath();c.arc(p.x,p.y,radius,0,Math.PI*2);c.fill();
+    }
+    c.globalAlpha=1;
+  }
+  const knots=[[.04,.38],[.13,.14],[.22,.42],[.27,.82],[.36,.54],[.4,.15],[.49,.62],[.54,.35],[.62,.61],[.66,.25],[.72,.88],[.78,.52],[.87,.14],[.9,.75],[.98,.44]];
+  const connections=[[0,1],[0,2],[1,2],[2,4],[2,3],[3,4],[4,5],[4,6],[5,7],[6,7],[6,8],[7,8],[7,9],[8,9],[8,10],[9,11],[10,11],[11,12],[11,13],[12,14],[13,14]];
+  const pts=knots.map(([a,b])=>project(a,b));
+  c.strokeStyle='rgba(111,46,43,.32)';c.lineWidth=.75;
+  for(const [a,b] of connections){c.beginPath();c.moveTo(pts[a].x,pts[a].y);c.lineTo(pts[b].x,pts[b].y);c.stroke()}
+  pts.forEach((p,i)=>{
+    const main=[2,7,11].indexOf(i),lit=main>=0&&(focus<0||focus===main);
+    if(lit){
+      c.fillStyle='#f8f5ef';c.strokeStyle='#c9857d';c.lineWidth=1;
+      c.beginPath();c.arc(p.x,p.y,pointSize*8,0,Math.PI*2);c.fill();c.stroke();
+    }
+    c.fillStyle=lit?'#812533':'#ad665f';c.beginPath();
+    c.arc(p.x,p.y,(lit?4.6:2.1)*pointSize,0,Math.PI*2);c.fill();
+  });
+}
+function glyph(c,kind){
+  const paths=[
+    [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[0,3],[1,4],[2,5],[3,6],[4,7],[5,0],[6,1],[7,2]],
+    [[0,1],[1,2],[2,0],[0,3],[0,4],[1,4],[1,5],[2,5],[2,3],[3,4],[4,5],[5,3],[0,6],[1,6],[2,6]],
+    [[0,1],[0,2],[0,3],[1,4],[2,4],[2,5],[2,6],[3,6],[3,7],[1,8],[4,5],[5,6],[4,8],[6,7],[5,9],[4,9],[6,9],[3,2],[2,1]]
+  ];
+  const pts=[
+    Array.from({length:8},(_,i)=>[34+Math.cos(i*Math.PI/4)*24,33+Math.sin(i*Math.PI/4)*24]).concat([[34,33]]),
+    [[34,10],[56,48],[12,48],[12,22],[56,22],[34,59],[34,34]],
+    [[34,7],[14,20],[34,30],[54,20],[13,43],[34,52],[55,43],[63,32],[5,32],[34,61]]
+  ][kind];
+  c.clearRect(0,0,68,68);c.lineWidth=1;c.strokeStyle='#b7847d';
+  for(const [a,b] of paths[kind]){c.beginPath();c.moveTo(...pts[a]);c.lineTo(...pts[b]);c.stroke()}
+  pts.forEach((p,i)=>{
+    const active=kind===0?i===8:kind===1?i<=2:[0,1,3,5].includes(i);
+    c.beginPath();c.arc(...p,active?4.5:2.1,0,Math.PI*2);c.fillStyle=active?'#892d39':'#ba8278';c.fill();
+  });
+}
+function mountArt(root){
+ const canvas=root.querySelector('#dx-sky');
+ const icons=root.querySelectorAll('canvas[data-symbol]');
+ for(const icon of icons){
+   const ctx=icon.getContext('2d');
+   if(ctx){ctx.setTransform(3,0,0,3,0,0);glyph(ctx,Number(icon.dataset.symbol))}
+ }
+ if(!canvas)return ()=>{};
+ const ctx=canvas.getContext('2d');
+ if(!ctx)return ()=>{};
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let w,h,frame=0,last=0,elapsed=0,focus=-1,inView=true;
+ function paint(time){
+   frame=0;
+   if(!inView||document.hidden||!w||!h)return;
+   if(!last||time-last>=60){
+     if(last&&!reduced.matches)elapsed+=Math.min(.12,(time-last)/1000);
+     last=time;
+     landscape(ctx,w,h,elapsed,focus);
+     canvas.classList.add('ready');
+   }
+   if(!reduced.matches)frame=requestAnimationFrame(paint);
+ }
+ function refresh(){
+   if(frame)cancelAnimationFrame(frame);
+   last=0;
+   frame=requestAnimationFrame(paint);
+ }
+ function resize(){
+   const rect=canvas.getBoundingClientRect();
+   w=rect.width;h=rect.height;
+   if(!w||!h)return;
+   const dpr=Math.min(window.devicePixelRatio||1,2);
+   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+   ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+   refresh();
+ }
+ const size=window.ResizeObserver?new ResizeObserver(resize):null;
+ if(size)size.observe(canvas);else window.addEventListener('resize',resize);
+ const io=window.IntersectionObserver?new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;refresh()}):null;
+ io?.observe(canvas);
+ for(const [i,card] of root.querySelectorAll('.dx-level').entries()){
+   const set=value=>{focus=value;refresh()};
+   card.onfocus=()=>set(i);card.onblur=()=>set(-1);
+   card.onpointerenter=()=>set(i);card.onpointerleave=()=>set(-1);
+ }
+ reduced.addEventListener('change',refresh);document.addEventListener('visibilitychange',refresh);
+ resize();
+ return ()=>{
+   io?.disconnect();size?.disconnect();cancelAnimationFrame(frame);
+   reduced.removeEventListener('change',refresh);document.removeEventListener('visibilitychange',refresh);
+   window.removeEventListener('resize',resize);
+ };
+}
+const root=document.getElementById('dx-root');
+const standalone=!document.getElementById('nav-diagnostics');
+const matrix=standalone?null:document.querySelector('.page');
+const originalTitle=document.title;
+const main=document.getElementById('dx-main');
+const modal=document.getElementById('dx-modal');
+const note=document.getElementById('dx-note');
+const get=id=>document.getElementById('dx-'+id);
+const byMethod=id=>methods.find(m=>m.id===id);
+const allLevels=levels.map(l=>l.id);
+const whoLabel=m=>levels.filter(l=>m.who.includes(l.id)).map(l=>l.label).join(' и ').replace('Организация','организация');
+const savedDrafts=new Map();
+let unload=()=>{},back='',contextual=false,selection={},currentRoute='',draftKey='',opener;
+const arrow='<span class="dx-arr" aria-hidden="true">↗</span>';
+function esc(value){
+  const element=document.createElement('span');
+  element.textContent=value;
+  return element.innerHTML.replaceAll('"','&quot;');
+}
+function route(path='',fields={}){
+  const params=new URLSearchParams();
+  if(back)params.set('back',back);
+  if(contextual)params.set('from','choice');
+  for(const [key,value] of Object.entries(fields))if(value)params.set(key,value);
+  return '#diag'+(path?'/'+path:'')+(params.size?'?'+params:'');
+}
+function subnav(href,text){
+  return '<a class="dx-back" href="'+href+'"><span aria-hidden="true">←</span> '+text+'</a>';
+}
+function icon(i){
+ return '<canvas width="204" height="204" data-symbol="'+i+'" aria-hidden="true"></canvas>';
+}
+function contact(title='Обсудить задачу'){
+ return '<button class="dx-cta" data-invite>'+title+'<span aria-hidden="true">↗</span></button>';
+}
+function summary(m){
+  if(!m.duration)return 'Командный анализ';
+  return m.id==='interviews'?'Интервью '+m.duration:'Обратная связь · '+m.duration;
+}
+function title(regular,accent){
+ return regular+' <em>'+accent+'</em>';
+}
+function renderHome(){
+ const cards=levels.map((level,i)=>`
+   <a class="dx-level" href="${route(level.id)}">
+     <div class="dx-figure">${icon(i)}${arrow}</div>
+     <h3>${level.title}</h3>
+     <p>${level.intro}</p>
+   </a>`).join('');
+ main.innerHTML=`
+   <section class="dx-hero">
+    <div class="dx-hero-copy">
+     <h1>Диагностика<br><em>и психометрика</em></h1>
+     <p>Помогаем понять, что влияет на поведение людей и как это отражается на решениях в бизнесе.</p>
+    </div>
+    <div class="dx-art" aria-hidden="true"><canvas id="dx-sky"></canvas></div>
+   </section>
+   <section class="dx-choose">
+     <h2>Кого хотите лучше понять?</h2>
+     <div class="dx-levels">${cards}</div>
+   </section>
+   <section class="dx-explain">
+    <div><h2>Как выбрать метод?</h2><a class="dx-text" href="${route('catalog')}">Смотреть все методы →</a></div>
+    <div><h3>Психометрика</h3><p>Опросники помогают описать стиль работы, мотивы и реакции человека. Если сопоставить профили нескольких участников, можно увидеть, как они дополняют друг друга.</p></div>
+    <div><h3>Диагностические интервью</h3><p>Если важно понять, почему конкретное решение застряло, обсуждаем один эпизод с разными участниками. Выясняем, где разошлись ожидания и кто мог повлиять на результат.</p></div>
+   </section>`;
+}
+function showTasks(level){
+ selection={level};
+ main.innerHTML=`
+  ${subnav(route(),'Изменить выбор')}
+  <div class="dx-heading"><h1>${level.prompt}</h1><p>${level.hint}</p></div>
+  <div class="dx-tasks">${tasks[level.id].map(t=>`
+    <a class="dx-task" href="${route(level.id+'/'+t.id)}"><div><h2>${t.title}</h2><p>${t.sample}</p></div>${arrow}</a>`).join('')}
+  </div>
+  <div class="dx-unsure"><div><h2>Ситуация другая?</h2><p>Расскажите о ней своими словами, и вместе определим, с чего начать.</p></div>${contact('Описать ситуацию')}</div>`;
+}
+function list(items){
+ return '<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+}
+function sections(method,part){
+ return method.parts.map((s,i)=>{
+   const open=part?s.key===part:i===0;
+   const body=s.body.split('\n').filter(Boolean).map(t=>'<p>'+t+'</p>').join('');
+   return `<details class="dx-section" ${open?'open':''}>
+      <summary>${s.title}</summary>
+      <div class="dx-detail-body">${body}
+         ${s.outcomes.length?'<h3>Что исследуем</h3>':''}
+         ${s.items.length?list(s.items):''}
+         ${s.outcomes.length?'<h3>Что даёт</h3>'+list(s.outcomes):''}
+         ${s.note?'<p class="dx-note">'+s.note+'</p>':''}
+      </div>
+    </details>`;
+ }).join('');
+}
+function showMethod(m,level,task,part,filters){
+ selection={m,level,task,part:m.parts.find(s=>s.key===part)};
+ const direct=!task,alt=task&&task.method!==m.id;
+ const parent=level?level.id+'/'+task.id:'';
+ const crumb=direct?subnav(route('catalog',filters),'К каталогу методов'):alt?subnav(route(parent),'К первому варианту'):subnav(route(level.id),'Изменить задачу');
+ const next=task?.next&&byMethod(task.next);
+ const explained=alt?task.difference:task?.reason;
+ const other=next&&!alt?`
+   <section class="dx-other"><h2>Когда выбрать другой метод?</h2>
+    <a class="dx-related" href="${route(parent+'/'+next.id)}"><div><h3>${next.title}</h3><p>${task.difference}</p></div>${arrow}</a>
+   </section>`:'';
+ main.innerHTML=`
+   ${crumb}
+   <div class="dx-heading dx-proposal">
+    <div class="dx-overline">${direct?whoLabel(m):level.label+' · '+task.title}</div>
+    <h1>${m.title}</h1><p>${explained||m.lead}</p>
+   </div>
+   <div class="dx-info">
+    <div class="dx-maincol">
+      <h2>Что вы получите</h2><p>${m.result}</p>
+      ${m.note?'<p class="dx-note">'+m.note+'</p>':''}
+      <div class="dx-details">${sections(m,part)}</div>
+      ${other}
+    </div>
+    <aside class="dx-aside">
+      <h2>Как проходит работа</h2>
+      <p class="dx-format">${m.format}</p>
+      ${m.duration&&m.id!=='interviews'?'<span class="dx-fb">Встреча для обратной связи</span>':''}
+      ${m.duration?'<strong class="dx-time">'+m.duration+'</strong>':''}
+      <p>${m.deliver}</p>
+      ${task?'<div class="dx-ask"><h3>Для первой встречи</h3><p>'+task.ask+'</p></div>':''}
+      ${contact('Подготовить запрос')}
+    </aside>
+   </div>
+   <div class="dx-bottom">${subnav(route(),'Начать заново')}<a class="dx-text" href="${route('catalog')}">Все методы →</a></div>`;
+}
+function normalize(value){
+ return value.toLocaleLowerCase('ru').replaceAll('ё','е').replace(/[^a-zа-я0-9]+/g,' ').trim();
+}
+function catalog(filters){
+ let filter=filters.scope||'all';
+ const groups=[{id:'all',label:'Все'},...levels];
+ main.innerHTML=`
+  <div class="dx-heading dx-catalog-title"><h1>${title('Каталог','методов')}</h1>
+   <p>Подбираем инструменты Hogan, ЭКОПСИ и BASEPRO, а также диагностические интервью под конкретный рабочий вопрос.</p>
+  </div>
+  <div class="dx-searchline">
+    <div class="dx-options" role="group" aria-label="Кого оцениваем">${groups.map(l=>`<button data-filter="${l.id}" aria-pressed="${l.id===filter}">${l.label}</button>`).join('')}</div>
+    <label class="dx-search"><span class="dx-lens" aria-hidden="true"></span><input id="dx-find" type="search" aria-label="Найти метод" placeholder="Например, Hogan или потенциал" autocomplete="off"></label>
+  </div>
+  <div class="dx-count" role="status" id="dx-count"></div>
+  <div class="dx-records" id="dx-records"></div>`;
+ const search=get('find');search.value=filters.q||'';
+ const buttons=main.querySelectorAll('button[data-filter]');
+ function update(changed){
+   buttons.forEach(el=>el.setAttribute('aria-pressed',String(filter===el.dataset.filter)));
+   const query=normalize(search.value);
+   const fields={scope:filter==='all'?'':filter,q:search.value.trim()};
+   if(changed){
+    const href=route('catalog',fields);
+    try{history.replaceState(history.state,'',href)}catch{}
+    currentRoute=location.hash;
+   }
+   const matches=methods.filter(m=>{
+     if(filter!=='all'&&!m.who.includes(filter))return false;
+     const text=normalize([m.title,m.lead,m.result,m.aliases,m.kind,m.format,m.deliver,m.note,...m.parts.flatMap(s=>[s.title,s.body,...s.items,...s.outcomes])].join(' '));
+     return query.split(' ').every(word=>text.includes(word));
+   });
+   const provider=/\bbasepro\b/.test(query)||query.includes('бэйспро')||query.includes('бэйс про')?'BASEPRO':query.includes('экопси')||query.includes('ecopsy')?'ЭКОПСИ':'';
+   selection={provider};
+   get('count').textContent=provider?'Поиск по разработчику':'Найдено '+matches.length+' из '+methods.length;
+   get('records').innerHTML=matches.map(m=>{
+     const part=query&&(m.parts.find(p=>p.key&&normalize(p.title).includes(query))||
+          m.parts.find(p=>p.key&&normalize([p.body,...p.items,...p.outcomes].join(' ')).includes(query)));
+     return `<a class="dx-record" href="${route('method/'+m.id+(part?'/'+part.key:''),fields)}">
+      <div><span class="dx-overline">${whoLabel(m)}</span><h2>${m.title}</h2></div>
+      <p>${m.lead}</p><div class="dx-meta">${summary(m)}</div>${arrow}
+     </a>`;
+   }).join('')||'<div class="dx-empty"><p>По этому запросу методов не найдено.</p><button class="dx-text" id="dx-clear">Показать весь каталог →</button></div>';
+   if(provider)get('records').innerHTML='<div class="dx-empty"><p>Для подбора инструмента '+provider+' уточним, кого вы хотите оценить и какое решение собираетесь принять.</p>'+contact('Обсудить '+provider)+'<button class="dx-text" id="dx-clear">Показать весь каталог →</button></div>';
+   const reset=get('clear');
+   if(reset)reset.onclick=()=>{filter='all';search.value='';update(true);search.focus()};
+ }
+ search.addEventListener('input',()=>update(true));
+ buttons.forEach(el=>el.onclick=()=>{filter=el.dataset.filter;update(true)});
+ update(false);
+}
+function originDetails(){
+ if(!contextual||standalone)return '';
+ const parts=back.match(/x(\d)-y(\d)-z(\d)-f(\d)/);
+ if(!parts)return '';
+ const x=Number(parts[1])-1;
+ if(!selection.level||selection.level.id!==['org','team','person'][x])return '';
+ return [dimensions[0].items[x][0],requestNames[parts[2]-1],partnershipNames[parts[3]-1]].join(' · ');
+}
+function draft(){
+ const {m,level,task,part}=selection;
+ const subject=level?{person:'индивидуальную диагностику',team:'диагностику команды',org:'диагностику организации'}[level.id]:'подбор диагностики';
+ const lines=['Роман, добрый день! Хочу обсудить '+subject+'.'];
+ if(task)lines.push('Моя задача — '+task.title.charAt(0).toLowerCase()+task.title.slice(1)+'.');
+ if(m)lines.push('Интересует метод «'+m.title+'»'+(part?' ('+part.title+')':'')+'.');
+ const source=originDetails();
+ if(source)lines.push('Мой выбор в матрице — '+source+'.');
+ if(selection.provider)lines.push('Интересуют инструменты '+selection.provider+'.');
+ lines.push('Когда можно созвониться, чтобы обсудить задачу, формат и стоимость?');
+ return lines.join('\n\n');
+}
+function invite(button){
+ opener=button;draftKey=draft();
+ note.value=savedDrafts.get(draftKey)??draftKey;
+ get('status').textContent='';modal.showModal();get('dismiss').focus({preventScroll:true});
+}
+note.oninput=()=>savedDrafts.set(draftKey,note.value);
+get('copy').onclick=async()=>{
+ if(!note.value.trim()){get('status').textContent='Добавьте текст запроса.';note.focus();return}
+ let success=false;
+ try{await navigator.clipboard.writeText(note.value);success=true}catch{
+   note.focus();note.select();
+   try{success=document.execCommand('copy')}catch{}
+ }
+ get('status').textContent=success?'Запрос скопирован. Его можно вставить в сообщение.':'Текст выделен. Выберите «Скопировать».';
+};
+get('dismiss').onclick=()=>modal.close();
+modal.onclose=()=>opener?.focus({preventScroll:true});
+root.addEventListener('click',e=>{
+ const button=e.target.closest('[data-invite]');
+ if(button)invite(button);
+});
+root.querySelector('.dx-skip').onclick=event=>{event.preventDefault();main.focus()};
+function display(){
+ const hash=location.hash;
+ if(currentRoute&&currentRoute===hash)return;
+ currentRoute=hash;unload();unload=()=>{};
+ if(modal.open)modal.close();
+ const show=standalone||/^#diag(?:[/?]|$)/.test(hash);
+ root.hidden=!show;
+ if(!standalone)matrix.hidden=show;
+ if(!show){document.title=originalTitle;return}
+ const [path,query]=hash.replace(/^#diag\/?/,'').split('?');
+ const args=new URLSearchParams(query),origin=args.get('back');
+ back=!standalone&&/^(start|focus|map|work)\/x[1-3]-y[1-3]-z[1-3]-f[1-3]$/.test(origin)?origin:'';
+ const [page,choice,detail]=path.split('/');
+ contextual=!!back&&/^(map|work)\/x[1-3]-y[1-3]-z[1-3]-f2$/.test(back)&&args.get('from')==='choice';
+ const filters={scope:allLevels.includes(args.get('scope'))?args.get('scope'):'',q:args.get('q')||''};
+ const searching=['catalog','method'].includes(page);
+ get('start').href=route();get('index').href=route('catalog');
+ get('start').setAttribute('aria-current',searching?'false':'page');
+ get('index').setAttribute('aria-current',searching?'page':'false');
+ get('return').hidden=standalone;get('return').href='#'+(back||'start/x2-y2-z1-f2');
+ get('return').textContent=back.startsWith('map/')?'← К карте':back.startsWith('work/')?'← К формату':'← К матрице';
+ get('trail').hidden=standalone;
+ get('trail').querySelector('.dx-back')?.remove();
+ selection={};
+ const level=levels.find(l=>l.id===page);
+ const task=level&&tasks[page].find(t=>t.id===choice);
+ if(page==='catalog')catalog(filters);
+ else if(page==='method'&&byMethod(choice))showMethod(byMethod(choice),null,null,detail,filters);
+ else if(task){
+   const alt=detail&&detail===task.next;
+   showMethod(byMethod(alt?task.next:task.method),level,task,alt?task.part:task.focus);
+ }else if(level)showTasks(level);
+ else renderHome();
+ if(!standalone){
+   const secondary=main.querySelector(':scope > .dx-back');
+   if(secondary)get('trail').appendChild(secondary);
+   const detail=originDetails();
+   get('context').hidden=!detail;
+   get('context').textContent=detail;
+ }
+ unload=mountArt(main);
+ const heading=main.querySelector('h1');
+ document.title=(selection.m?selection.m.title:searching?'Каталог методов':'Диагностика и психометрика')+' · К.О.Д.';
+ if(hash){heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
+}
+window.addEventListener('hashchange',display);
+window.addEventListener('popstate',display);
+display();
+
+})();
+</script>
+</body></html>
